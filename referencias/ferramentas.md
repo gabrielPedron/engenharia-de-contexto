@@ -36,7 +36,7 @@ Ferramenta é um contrato entre código previsível e um agente imprevisível: o
 
 ## 3. Conjunto mínimo e sobreposição
 
-Mais ferramentas não dão resultado melhor: as falhas mais comuns são ferramenta errada e parâmetro errado, sobretudo com nomes quase iguais (Anthropic, escrever ferramentas; Anthropic, uso avançado de ferramentas). É a falha de confusão: item que não pertence à tarefa atrapalhando a escolha.
+Mais ferramentas não dão resultado melhor: as falhas mais comuns são ferramenta errada e parâmetro errado, sobretudo com nomes quase iguais (Anthropic, escrever ferramentas; Anthropic, ferramentas avançadas). É a falha de confusão: item que não pertence à tarefa atrapalhando a escolha.
 
 | o que olhar | sinal de problema | correção |
 |---|---|---|
@@ -72,6 +72,7 @@ A descrição é o fator que mais pesa no desempenho da ferramenta (doc da API, 
 | Corte por plataforma | Descrição maior que o limite da plataforma (abaixo) | Encurtar até caber, ou ajustar o limite com o sim dele e medir o custo |
 | Skill que age e dispara sozinha | Skill que envia, grava ou apaga entra pela descrição | No Claude Code, `disable-model-invocation: true` (só roda com `/nome`) (doc do Claude Code, skills) |
 | Descrição reescrita pelo próprio agente | A plataforma deixa o agente alterar skills sem aprovação | Ligar a aprovação de escrita de skills ou trancar a skill; detalhe em `seguranca.md` (Hermes v0.23.6, código) |
+| Disparo medido | Confiar que a skill entra sozinha: em medições de praticantes, sem ajuda, ela disparou em cerca de metade das vezes; uma skill mais larga falhou menos que várias por assunto, e um hook que obriga a conferir as skills chegou a 100% num teste (Disparo de skill) | Caso de teste "a skill certa abriu?" com 3 tentativas antes de confiar; menos skills e mais largas; no Hermes, skill ligada ao tópico |
 | Teste de presença | Uma frase real dele não tem nenhuma palavra em comum com o trecho que chega à lista | Reescrever o começo da descrição. Filtro barato, não prova de escolha: confirme com caso de teste |
 
 **Limites por plataforma** (confira na versão instalada):
@@ -107,7 +108,7 @@ A busca de ferramentas (tool search) deixa as ferramentas adiadas fora da janela
 | Vários servidores MCP | Todas as ferramentas são usadas em quase toda tarefa |
 | O agente erra a escolha entre muitas | A palavra da tarefa não está no nome nem na descrição (a busca não acha) |
 
-Fonte das duas colunas: Anthropic, uso avançado de ferramentas; doc da API, busca de ferramentas. Custo: um passo de busca a mais por tarefa.
+Fonte das duas colunas: Anthropic, ferramentas avançadas; doc da API, busca de ferramentas. Custo: um passo de busca a mais por tarefa.
 
 | o que olhar | sinal de problema | correção |
 |---|---|---|
@@ -117,7 +118,7 @@ Fonte das duas colunas: Anthropic, uso avançado de ferramentas; doc da API, bus
 
 ## 8. Esconder, remover ou adiar
 
-Mexer na lista de ferramentas no meio da sessão quebra o cache de tudo o que vem depois e deixa o histórico citando ferramentas que sumiram, o que confunde o modelo (Manus; Anthropic, cache no Claude Code). Sessão aberta continua com a lista antiga.
+Mexer na lista de ferramentas no meio da sessão quebra o cache de tudo o que vem depois e deixa o histórico citando ferramentas que sumiram, o que confunde o modelo (Manus; Claude Code, blog do cache). Sessão aberta continua com a lista antiga.
 
 | o que olhar | sinal de problema | correção |
 |---|---|---|

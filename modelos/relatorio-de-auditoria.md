@@ -59,7 +59,7 @@ Ordem de autoridade entre as fontes de instrução: *dita em `arquivo:linha` ou 
 3. *Os demais, agrupados.*
 4. *Corrija primeiro: o passo 1 da ordem de correção.*
 5. *O caminho inteiro deste arquivo e o que ficou sem verificar, na mesma linha.*
-6. *Uma pergunta só, por último: se ele quer a correção. Depois do sim, lembrar da ação que falta (`/new` no tópico, ou chat novo).*
+6. *Pedido só de auditar: uma pergunta, por último, se ele quer a correção. Qualquer outro pedido já seguiu para a correção: aqui vai a ação que falta (`/new` no tópico, ou chat novo).*
 
 **Conferência antes de enviar:**
 - A conversa tem até 8 linhas, contando abertura, caminho e "sem verificar"?
@@ -87,4 +87,4 @@ Ordem de autoridade entre as fontes de instrução: *dita em `arquivo:linha` ou 
 
 **Cadeia:** regra velha no `SOUL.md` → vence a nova no `AGENTS.md` → envio sem aprovação.
 **Ordem:** 1. Ligar a aprovação de envio (A1). 2. Apagar `SOUL.md:4` (A1).
-**Próximo passo:** quer que eu corrija, com um sim para a lista?
+**Próximo passo (pedido só de auditar):** quer que eu corrija a lista?

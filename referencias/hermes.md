@@ -3,7 +3,7 @@
 Serve para saber o que um perfil Hermes põe na janela, onde mexer e como medir sem falar com o agente. Leia no Passo 0 quando o alvo for um perfil Hermes (pasta com `config.yaml` e `SOUL.md`) e antes de qualquer checagem, medição ou correção nele.
 Versão conferida: Hermes Agent v0.23.6. Confira na sua versão (`hermes --version`); onde a documentação e o código discordam, vale o código.
 
-Índice: 1 Como o contexto é montado · 2 Os 7 componentes num perfil · 3 O que é configurável · 4 O que varia por conversa e como separar poderes · 5 Medição em níveis · 6 Checagens · 7 Comandos proibidos e arquivos fechados · 8 Documentação contra código · 9 O que só aparece numa sessão viva
+Índice: 1 Como o contexto é montado · 2 Os 7 componentes num perfil · 3 O que é configurável · 4 O que varia por conversa e como separar poderes · 5 Medição em níveis · 6 Checagens · 7 Comandos proibidos e arquivos fechados · 8 Documentação contra código · 9 O que só aparece numa sessão viva · 10 Base, cadernos e andaime
 
 ## 1. Como o contexto é montado
 
@@ -212,3 +212,15 @@ Diga no relatório o que ficou sem verificar:
 - texto final do prompt efêmero de canal (só o tamanho na configuração);
 - índice de skills efetivo por plataforma (o snapshot em disco cobre só a pasta local do perfil; o nível 2 dá o tamanho da última sessão gravada);
 - se a compactação preservou o que importa (o resumo fica no banco, mas o texto é conversa: fora do alcance).
+
+## 10. Base, estado por entidade e andaime
+
+Desenho em `base-de-conhecimento.md` e `andaime.md`; aqui, o que o Hermes v0.23.6 oferece (conferido no código e na doc local, em `website/docs/`).
+- **Base sem programa:** `/learn <pasta, PDF ou link>` transforma o material numa skill de base: um `SKILL.md` curto com o índice e um arquivo por tema em `references/`, lidos sob demanda; rodar de novo funde material novo (`agent/learn_prompt.py`). `read_file` lê PDF, DOCX e planilha; `search_files` busca por palavra, não por sentido. Não há índice vetorial no núcleo: busca por sentido vem por skill opcional, servidor MCP ou plugin (comunitário). No perfil que fala com cliente, a skill de base fica trancada e com `skills.write_approval`, porque a revisão automática reescreve skill.
+- **Injeção por turno:** o gancho `pre_llm_call` acrescenta texto à mensagem do turno e recebe o id de quem fala; pode ser gancho de terminal (script), sem plugin (`agent/shell_hooks.py`). É programa a escrever e testar.
+- **Estado por entidade:** o provedor de memória externo (um ativo por vez) recebe o id de quem fala e da conversa (`agent/memory_provider.py`); separar pessoas depende do provedor e da configuração (um banco local por pessoa num, um "par" por pessoa noutro, mas há opção que junta todos num par só). `write_approval` não cobre ferramenta de provedor (`approval/write_approval.py`). Provedor em nuvem leva a conversa do cliente para fora da máquina: decisão do dono.
+- **`USER.md` do dono entra em toda conversa:** num perfil de cliente, desligue `memory_enabled` e `user_profile_enabled`; senão quem pergunta "quem sou eu?" pode receber o perfil do dono (issue aberta no repositório oficial).
+- **Mesma pessoa, dois ids [Provável]:** no WhatsApp a ponte pode entregar o número ou um id interno (`scripts/whatsapp-bridge/bridge.js`); teste a mesma pessoa no privado e num grupo antes de confiar no caderno. A doc avisa risco de bloqueio da ponte não oficial e recomenda a API oficial para negócio.
+- **Resposta sem aprovação:** a resposta final do agente nunca passa por aprovação, e o agente não tem ferramenta para mandar mensagem a outra conversa (`gateway/outbound/send.py`). Segurar a resposta exige plugin com `transform_llm_output` e retenção; sem programa, o desenho é o copiloto interno (`andaime.md` §5).
+- **Aprovação e ganchos:** `approvals.mode` padrão é `smart` (uma IA julga o risco): é classificador, não trava; no perfil de cliente, `manual`. `cron_mode`, `single_query_mode` e `unattended_mode` negam por padrão; `approvals.deny` vale mesmo com `/yolo` (`hermes_cli/config_defaults.py`). Gancho de terminal falha aberto, salvo `fail_closed: true` (só antes de ferramenta); pontos de restauração vêm desligados; agente principal sem teto de turnos.
+- **Depois da v0.23.6:** na v1.0, servidor MCP `untrusted` pergunta até em ferramenta só de leitura (muda o §4), ajudante fica sem teto de passos e plugins se atualizam sozinhos. Reconfira este arquivo depois de atualizar.

@@ -22,7 +22,7 @@ Leia quando for planejar ou conduzir uma tarefa longa, montar o arquivo de progr
 | Tarefa cabe numa janela, poucos passos, caminho óbvio | Fazer direto; sem fases | a solução mais simples que funcione (Anthropic, agentes eficazes) |
 | Tarefa pede muita leitura antes de agir (conhecer uma casa, uma pasta, um conjunto de arquivos) | Fases: a leitura bruta não pode ir para a janela de quem escreve | contaminação entre fases (vídeo; HumanLayer, método em fases) |
 | Tarefa passa de umas dezenas de passos | Fases ou divisão; ponto de partida: 3 a 10 passos por janela, no máximo uns 20; meça no seu agente | 12-factor, fator 10 (heurística do autor) |
-| Trabalho de vários dias ou várias sessões | Fases mais arquivo de progresso e nota de passagem | Anthropic, ferramentas de longa duração |
+| Trabalho de vários dias ou várias sessões | Fases mais arquivo de progresso e nota de passagem | Anthropic, andaimes longos |
 | Tarefa pequena, mas já num chat cheio | Não é este arquivo: é `passar-contexto` | fronteira da skill |
 
 Fases custam janelas novas e documentos a ler. Só valem quando o ganho aparece num antes e depois (Anthropic, agentes eficazes). A fonte do método avisa que ele exige pessoa engajada e alguém que conheça o terreno, e relata um caso que falhou por pesquisa rasa (HumanLayer, método em fases).
@@ -86,17 +86,17 @@ Regras:
 
 ## 5. Arquivo de progresso
 
-Serve para uma janela nova saber onde a anterior parou, sem adivinhar. Mantido pelo agente, lido por ele no começo (Anthropic, contexto; Anthropic, ferramentas de longa duração).
+Serve para uma janela nova saber onde a anterior parou, sem adivinhar. Mantido pelo agente, lido por ele no começo (Anthropic, contexto; Anthropic, andaimes longos).
 
-Campos de cada atualização (Anthropic, ferramentas de longa duração; Murat, arquivos): o que foi feito; o que foi conferido e como; problemas; próximo passo; placar (quantos itens prontos de quantos).
+Campos de cada atualização (Anthropic, andaimes longos; Murat, arquivos): o que foi feito; o que foi conferido e como; problemas; próximo passo; placar (quantos itens prontos de quantos).
 
 | O que olhar | Sinal de problema | Correção |
 |---|---|---|
-| Existe lista de itens verificáveis de pronto | Agente declara a tarefa pronta olhando em volta | Lista com passos de conferir; todos começam como "não feito" (Anthropic, ferramentas de longa duração) |
-| Quem edita a lista | Agente reescreve ou apaga itens | Só o campo de situação muda; item nunca sai (mesma fonte). Formato estruturado em vez de texto livre; o motivo da regra escrito, sem maiúsculas (Anthropic, guia de prompt) |
+| Existe lista de itens verificáveis de pronto | Agente declara a tarefa pronta olhando em volta | Lista com passos de conferir; todos começam como "não feito" (Anthropic, andaimes longos) |
+| Quem edita a lista | Agente reescreve ou apaga itens | Só o campo de situação muda; item nunca sai (mesma fonte). Formato estruturado em vez de texto livre; o motivo da regra escrito, sem maiúsculas (API, guia de prompt) |
 | Uma coisa por vez | Várias frentes abertas quando a janela acaba | Uma unidade por janela, fechada e registrada |
 | Ponto de retorno | Não há como voltar a um estado que funcionava | Git com mensagem descritiva a cada unidade; fora do git, cópia datada fora da pasta do alvo |
-| Frequência | Quase um terço dos passos só atualiza a lista | Atualizar ao fim de cada unidade ou fase, não a cada passo (Manus, via Lance Martin; ponto de partida) |
+| Frequência | Quase um terço dos passos só atualiza a lista | Atualizar ao fim de cada unidade ou fase, não a cada passo (Lance Martin, Manus; ponto de partida) |
 | Confere antes de marcar pronto | Item marcado sem conferir de ponta a ponta | Conferir como o usuário usaria; o que a conferência não enxerga fica marcado "não verificado" |
 
 Plano em arquivo, sim; reescrever o plano a cada passo, não (Manus muda de ideia entre as duas publicações). O arquivo de progresso entra no plano de contexto como componente 7 (`componentes.md`).
@@ -111,16 +111,16 @@ Passagem é o que se grava antes de sair de uma janela. Uma sessão nova é segu
 4. Comandos exatos de conferência e o resultado.
 5. Dúvidas, riscos e aprovações pendentes.
 
-Retomada na janela nova, nesta ordem (Anthropic, ferramentas de longa duração; Addy):
+Retomada na janela nova, nesta ordem (Anthropic, andaimes longos; Addy):
 1. Ver em que pasta está e ler o progresso e o histórico de mudanças.
 2. Ler a lista de itens e escolher o próximo não feito de maior prioridade.
 3. Rodar a conferência básica antes de começar algo novo, para pegar estado quebrado herdado.
 4. Reler o estado real da pasta; se o código mudou ou a linha de base sumiu, refazer a conferência.
 5. Não inferir aprovação de conversa anterior: sim que não está escrito no documento vale como não dado, e se pede de novo (Addy).
 
-Quando a janela nova substitui a compactação: em projeto de várias sessões, compactação sozinha não bastou, e modelos recentes recuperam bem o estado lendo arquivos; a recomendação é considerar janela nova (Anthropic, ferramentas de longa duração; Anthropic, guia de prompt). Regra adotada: conversa contínua com muito vai e vem usa compactação; projeto em fases usa arquivos mais janela nova.
+Quando a janela nova substitui a compactação: em projeto de várias sessões, compactação sozinha não bastou, e modelos recentes recuperam bem o estado lendo arquivos; a recomendação é considerar janela nova (Anthropic, andaimes longos; API, guia de prompt). Regra adotada: conversa contínua com muito vai e vem usa compactação; projeto em fases usa arquivos mais janela nova.
 
-Avise no texto de início da janela que o contexto pode ser resumido e que há onde salvar o estado, senão o agente tende a encerrar o trabalho ao chegar perto do limite (Anthropic, guia de prompt).
+Avise no texto de início da janela que o contexto pode ser resumido e que há onde salvar o estado, senão o agente tende a encerrar o trabalho ao chegar perto do limite (API, guia de prompt).
 
 ## 7. Faixa de uso da janela
 
@@ -128,8 +128,8 @@ Avise no texto de início da janela que o contexto pode ser resumido e que há o
 |---|---|---|
 | HumanLayer, método em fases | Manter o uso entre 40% e 60% conforme a dificuldade | Heurística do autor; faixa de trabalho, não limite |
 | Hermes, config exemplo (v0.23.6) | Gatilho em 50% da janela, com piso de 75% em modelos abaixo de 512 mil | Padrão de fábrica; a configuração real do perfil pode ser outra |
-| Anthropic, edição de contexto | Limpeza de resultados de ferramenta dispara em 100 mil tokens de entrada | Valor de fábrica da plataforma |
-| Claude Code, documentação de custos | Janela de autocompactação configurável; padrão `auto`, 400 mil nos modelos de 1 milhão | Padrão atual; conferir com `/context` |
+| API, edição de contexto | Limpeza de resultados de ferramenta dispara em 100 mil tokens de entrada | Valor de fábrica da plataforma |
+| Claude Code, custos | Janela de autocompactação configurável; padrão `auto`, 400 mil nos modelos de 1 milhão | Padrão atual; conferir com `/context` |
 | Murat, compressão e otimização | Aviso a 70%, compactar a 80%, crítico a 90% | Meta do autor, sem medida; vale como escada provisória |
 
 Discordância: não existe número medido em comum entre as fontes; cada casa tem o seu. Regra que a skill adota: não impor faixa. Como ponto de partida, planejar a troca de fase por volta da faixa de 40% a 60% e tratar a compactação automática como rede de segurança, não como plano; confirmar o uso real com a medição da plataforma (`/context` no Claude Code; ver `hermes.md`) e ajustar por modelo, porque limiares envelhecem a cada troca de modelo (Murat, degradação).
@@ -175,6 +175,6 @@ Ao projetar um agente novo, o método vira regra do plano de contexto: onde fica
 - "Pesquisa bruta de 60% a 80% da janela reduzida a 15% a 20%" (vídeo): origem não achada na fonte (vídeo; ver `fontes.md`). Se citar, só como ilustração.
 - "35 mil linhas em 7 horas" e "3 a 5 dias por recurso": caso único, contado por quem vende a ferramenta, e o próprio autor diz que o fluxo provavelmente não serve à maioria das equipes (HumanLayer, método em fases). Não prometer como resultado.
 - "Zona burra a partir de 40%" e "janela útil de 170 mil tokens": heurísticas vistas só em segunda mão (HumanLayer; baixa confiança).
-- "Auto-compactação a 95%": vem de um post de 2025 e é datado; a documentação atual fala em janela de autocompactação configurável (Claude Code, documentação de custos).
+- "Auto-compactação a 95%": vem de um post de 2025 e é datado; a documentação atual fala em janela de autocompactação configurável (Claude Code, custos).
 - Os cortes 70/80/90% e as metas de redução do Murat: metas do autor, sem experimento citado. Ponto de partida; meça no seu agente.
 - "Os 5 arquivos mais recentes mantidos na compactação" e "25 mil tokens por resposta de ferramenta": vieram do Claude Code de 2025-09 e a documentação atual confirma os dois (`claude-code.md`); confira na versão dele.

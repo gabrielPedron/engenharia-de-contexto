@@ -1,6 +1,6 @@
 # Auditoria e correção
 
-Manual dos ramos Auditar (só leitura) e Corrigir (só com o sim dele). Leia ao começar uma auditoria, ao escrever um achado e antes de mexer em qualquer arquivo do alvo.
+Manual dos ramos Auditar (só leitura) e Corrigir (pela coleira: verde no que é do dono e se desfaz). Leia ao começar uma auditoria, ao escrever um achado e antes de mexer em qualquer arquivo do alvo.
 Estrutura adaptada da auditoria de arquitetura do ECC e da auditoria de ambiente do Waza.
 
 **Índice:** 1. Fases · 2. Triagem · 3. Cruzar as fontes duas a duas · 4. O que aponta para o nada · 5. Quando pista vira achado · 6. Campos do achado · 7. Gravidade · 8. Anti-padrões · 9. Cadeia da falha principal · 10. Ordem de correção · 11. Corrigir: desfazer, dono, fechamento · 12. Entrega · 13. Exemplos
@@ -147,12 +147,14 @@ Travas primeiro, depois estrutura, texto por último: nenhum passo de estrutura 
 ## 11. Corrigir: desfazer, dono, fechamento
 
 **Dono primeiro.** Ache o dono nas regras da sessão. Alvo de outro projeto ou de outra sessão recebe proposta pronta para colar na sessão do dono, nunca edição; o relatório nunca vai para dentro de alvo de outro dono.
-**Um sim só** para a lista ordenada do §10. Depois, uma mudança por vez, até o fim; pare só no que sai da máquina ou é de outro dono.
+**Sem pedir sim no que é verde** (trava 10 do `SKILL.md`): uma mudança por vez, na ordem do §10, até o fim. Fica parado, com uma pergunta só no fim, o que sai da máquina, muda a plataforma (canal, rotina, perfil de outro agente) ou não se desfaz.
 **Antes de cada mudança, garanta o desfazer:**
 - arquivo em repositório git: commit antes da mudança;
-- fora do git (configuração, `SOUL.md` e memória de um perfil Hermes): cópia com a data no nome, na pasta temporária do sistema, fora do perfil e fora de qualquer repositório; apague a cópia depois que ele confirmar que ficou bom.
+- fora do git (configuração, `SOUL.md` e memória de um perfil Hermes): cópia com a data no nome, na pasta temporária do sistema, fora do perfil e fora de qualquer repositório; guarde a cópia até os casos passarem e diga onde ela está.
+**Commit por mudança,** com a linha do porquê: é o desfazer e o registro.
 **Meça antes e depois de cada mudança** e compare: `python -I <pasta-da-skill>/scripts/inventario.py comparar antes.json depois.json`. Uma alavanca por vez, para saber o que cada uma mudou (melodic).
 **Revisão automática:** num perfil Hermes, a revisão em segundo plano grava direto em memória e skills (código do Hermes). Se estiver ligada sem aprovação, avise que a correção pode ser regravada e proponha ligar `memory.write_approval` e `skills.write_approval`; ele decide.
+**Teste antes de fechar:** rode os casos que só leem (`casos-de-teste.md`); caso que piorou, desfaça a mudança e registre. Sem caso rodado, a entrega diz "não testado".
 **Fechamento:** diga a ação que falta: "mande `/new` nos tópicos X" (Hermes) ou "abra um chat novo" (Claude Code), porque sessão aberta continua com a versão antiga.
 
 ## 12. Entrega
@@ -163,7 +165,7 @@ Na conversa, até 8 linhas contando tudo (a abertura, o caminho do relatório e 
 3. 1 linha com os demais agrupados.
 4. 1 "corrija primeiro", que é o passo 1 da ordem de correção do relatório.
 5. 1 linha com o caminho inteiro do relatório e o que ficou sem verificar.
-6. 1 pergunta, por último: se ele quer a correção (ramo C).
+6. Pedido só de auditar: 1 pergunta, por último, se ele quer a correção (ramo C). Qualquer outro pedido segue para o C sem perguntar, e a entrega é a do C.
 
 Na conversa não vão `arquivo:linha`, nome de chave, comando, campo `{X}` nem token: configuração se diz pelo efeito ("ele roda comando sem pedir aprovação"); a prova e o termo técnico ficam no relatório (`modelos/relatorio-de-auditoria.md`).
 Relatório e JSON fora de pasta versionada com envio automático: primeiro uma pasta que o projeto da sessão já ignora no git; senão, a pasta temporária do sistema. Não crie pasta sem ele pedir.

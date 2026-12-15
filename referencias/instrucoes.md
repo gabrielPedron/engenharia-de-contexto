@@ -92,6 +92,7 @@ Ordem que a skill propõe, do que manda mais ao que manda menos. Decisão da ski
 - Cada regra nova registra, em uma linha (commit ou registro de mudanças), a falha que corrige. Decisão da skill, a partir da pergunta "que decisão isto sustenta?" (Dean Peters): regra sem falha registrada é candidata a poda.
 - Instrução que o modelo já segue sozinho (no-op): rode sem ela; se nada muda, apague (writing-for-agents).
 - Modelo mais capaz pede menos regra: pergunte de cada regra antiga qual falha ela corrige hoje (Anthropic CE). Instruções antigas se migram recomeçando do mínimo, não acrescentando (Murat).
+- Regra de tamanho vale para a resposta final, não para o trabalho entre ferramentas: uma linha que limitava o texto entre chamadas custou cerca de 3% nas avaliações de código, e só se achou tirando uma linha por vez (Anthropic, pós-mortem).
 - O dono corrige de novo algo que já tem regra: a regra não pega. Reescreva, vire trava ou mude de camada; um achado por regra (Waza).
 - Depois de mudar, a sessão aberta continua com a versão antiga: `/new` nos tópicos do Hermes, chat novo no Claude Code (Hermes AGENTS.md).
 

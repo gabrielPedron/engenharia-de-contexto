@@ -1,19 +1,13 @@
 # Fontes, números confiáveis e onde as fontes discordam
 
 Para saber de onde vem cada afirmação das outras referências, quais números pode repetir e quais não, e qual regra a skill adota quando duas fontes se contradizem. Leia antes de gravar um número num relatório ou numa instrução, ou quando alguém questionar uma regra ("quem disse isso?").
-Os links completos ficam só aqui; os outros arquivos citam o nome curto da primeira coluna. Só entram fontes que as notas de pesquisa dizem ter lido. Tudo aqui foi conferido em 2026-12-11; preço e recurso de plataforma mudam rápido: reconfira antes de gravar.
+Os links completos ficam só aqui; os outros arquivos citam o nome curto da primeira coluna. Só entram fontes que as notas de pesquisa dizem ter lido. Tudo aqui foi conferido em 2026-12-11 (base de conhecimento, andaime e memória, em 2026-12-14); preço e recurso de plataforma mudam rápido: reconfira antes de gravar.
 
-**Índice**
-1. Fontes primárias com link
-2. Fontes sem link conferido
-3. Números que pode repetir
-4. Números que não deve repetir
-5. Onde as fontes discordam e a regra adotada
-6. Como citar um número
+**Índice:** 1 Fontes primárias com link · 2 Fontes sem link conferido · 3 Números que pode repetir · 4 Números que não deve repetir · 5 Onde as fontes discordam e a regra adotada · 6 Como citar um número
 
 ## 1. Fontes primárias com link
 
-Lida = lida inteira; parcial = só as seções do tema.
+Lida = lida inteira; parcial = só as seções do tema ou o resumo do artigo; busca = só pelo resumo da busca.
 
 ### Anthropic (engenharia e pesquisa)
 
@@ -25,6 +19,13 @@ Lida = lida inteira; parcial = só as seções do tema.
 | Anthropic, ferramentas avançadas | https://www.anthropic.com/engineering/advanced-tool-use | sim |
 | Anthropic, multiagente | https://www.anthropic.com/research/multi-agent-research-system | sim |
 | Anthropic, think tool | https://www.anthropic.com/engineering/claude-think-tool | sim |
+| Anthropic evals | https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents | sim |
+| Anthropic, contextual retrieval | https://www.anthropic.com/engineering/contextual-retrieval | sim |
+| Anthropic, ver como agente | https://claude.dev/blog/seeing-like-an-agent/ | sim |
+| Anthropic, Agent SDK | https://claude.com/blog/building-agents-with-the-claude-agent-sdk | sim |
+| Anthropic, andaimes longos | https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents | sim |
+| Anthropic, andaime de apps | https://www.anthropic.com/engineering/harness-design-long-running-apps | sim |
+| Anthropic, modo automático | https://www.anthropic.com/engineering/claude-code-auto-mode | sim |
 
 ### Anthropic (documentação da API)
 
@@ -51,7 +52,14 @@ Lida = lida inteira; parcial = só as seções do tema.
 | Claude Code, cache | https://code.claude.com/docs/en/prompt-caching | sim |
 | Claude Code, MCP | https://code.claude.com/docs/en/mcp | parcial |
 | Claude Code, custos | https://code.claude.com/docs/en/costs | parcial |
-| Claude Code, blog do cache (2026-04-30) | https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything | sim |
+| Claude Code, blog do cache | https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything | sim |
+| Claude Code, boas práticas | https://code.claude.com/docs/en/best-practices | sim |
+| Claude Code, modos de permissão | https://code.claude.com/docs/en/permission-modes | sim |
+| Claude Code, hooks | https://code.claude.com/docs/en/hooks | parcial |
+| Claude Code, checkpoints | https://code.claude.com/docs/en/checkpointing | sim |
+| Claude Code, monitoramento | https://code.claude.com/docs/en/monitoring-usage | parcial |
+| Claude, modo automático padrão | https://claude.com/blog/auto-mode-default-in-claude-code | sim |
+| Claude, RAG em Projects | https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects | sim |
 
 ### Quadro das 4 estratégias, as 4 falhas e os estudos de base
 
@@ -74,7 +82,7 @@ Lida = lida inteira; parcial = só as seções do tema.
 | Nome curto | Link | Lida |
 |---|---|---|
 | Manus | https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus | sim |
-| Lance Martin, Manus (segunda mão) | https://rlancemartin.github.io/2025/10/15/manus/ | sim |
+| Lance Martin, Manus | https://rlancemartin.github.io/2025/10/15/manus/ | sim |
 | Google ADK, blog | https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/ | sim |
 | Google ADK, docs | https://adk.dev/context/ (e subpáginas `compaction/`, `caching/`; `/sessions/state/`, `/sessions/memory/`, `/artifacts/`) | prosa |
 | HumanLayer, método em fases | https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md | sim |
@@ -87,13 +95,52 @@ Lida = lida inteira; parcial = só as seções do tema.
 | Willison, padrões de desenho | https://simonwillison.net/2025/Jun/13/prompt-injection-design-patterns/ | sim |
 | Willison, Regra de Dois | https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/ | sim |
 
+### Base de conhecimento (RAG), andaime e memória (2026)
+
+| Nome curto | Link | Lida |
+|---|---|---|
+| Cherny HN | https://news.ycombinator.com/item?id=43164253 | sim |
+| Cursor, busca semântica | https://cursor.com/blog/semsearch | sim |
+| NoLiMa | https://arxiv.org/abs/2502.05167 | sim |
+| LaRA | https://arxiv.org/abs/2502.09977 | sim |
+| GraphRAG-Bench | https://arxiv.org/abs/2506.05690 | sim |
+| Meta, especialistas | https://engineering.fb.com/2026/09/02/ml-applications/organizational-second-brain-ai-learns-from-experts/ | sim |
+| NotebookLM | https://support.google.com/notebooklm/answer/16213268 | sim |
+| Chroma, corte | https://www.trychroma.com/research/evaluating-chunking | sim |
+| Vectara, corte | https://arxiv.org/abs/2410.13070 | busca |
+| ClashEval | https://arxiv.org/abs/2404.10198 | sim |
+| OWASP LLM08 | https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/ | sim |
+| Sufficient Context | https://arxiv.org/abs/2411.06037 | busca |
+| Hamel, avaliações | https://hamel.dev/blog/posts/evals-faq/ | sim |
+| Ragas | https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/ | sim |
+| PoisonedRAG | https://arxiv.org/abs/2402.07867 | sim |
+| Disputa Mem0, Zep e Letta | https://arxiv.org/abs/2504.19413 ; https://www.getzep.com/blog/lies-damn-lies-statistics-is-mem0-really-sota-in-agent-memory/ ; https://www.letta.com/blog/benchmarking-ai-agent-memory | Letta: busca |
+| LangChain, anatomia | https://www.langchain.com/blog/the-anatomy-of-an-agent-harness | sim |
+| LangChain, deep agents | https://langchain.com/blog/improving-deep-agents-with-harness-engineering | sim |
+| Böckeler | https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html | sim |
+| Schmid | https://www.philschmid.de/agent-harness-2026 | sim |
+| Hashimoto | https://mitchellh.com/writing/my-ai-adoption-journey | sim |
+| HumanLayer, andaime | https://humanlayer.dev/blog/skill-issue-harness-engineering-for-coding-agents | sim |
+| OpenAI, andaime | https://openai.com/index/harness-engineering/ | sim |
+| Hermes, doc de hooks | https://hermesagent.com/docs/user-guide/features/hooks (provável v1.0; vale o código local) | sim |
+| CMSWire | https://www.cmswire.com/contact-center/approval-fatigue-is-turning-contact-center-oversight-into-theater/ | sim |
+| The Register, Cursor | https://www.theregister.com/2025/04/18/cursor_ai_support_bot_lies/ | busca |
+| ACE | https://arxiv.org/abs/2510.04618 | sim |
+| Anthropic, memória 2026 | https://www.anthropic.com/research/components-of-agent-memory | sim |
+| Anthropic, multiagente 2026 | https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them | sim |
+| Anthropic, pós-mortem | https://www.anthropic.com/research/april-23-postmortem | sim |
+| MemLeak | https://neurips.cc/virtual/2026/169601 | parcial |
+| Microsoft, envenenamento de memória | https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/ | sim |
+| Cisco, memória do Claude Code | https://blogs.cisco.com/ai/identifying-and-remediating-a-persistent-memory-compromise-in-claude-code | sim |
+| Disparo de skill | https://scottspence.com/posts/measuring-claude-code-skill-activation-with-sandboxed-evals ; https://www.pagerduty.com/eng/evidence-over-anecdotes-running-a-b-tests-on-ai-agent-tooling/ | sim |
+
 ### Vídeo-curso (fonte secundária)
 
 "Context Engineering in 29 Minutes: Complete Course" (canal Marina Wyss, 2026-05-19, id `-h9VVJIqtvA`, https://www.youtube.com/watch?v=-h9VVJIqtvA). É resumo de 23 fontes: serve de roteiro; número e detalhe de plataforma valem pelo que diz a fonte original. O trecho patrocinado (06:20 a 07:28) não conta como conteúdo.
 
 ## 2. Fontes sem link conferido
 
-Citadas em outros arquivos da skill; as notas dizem que foram lidas, mas o link não foi conferido nesta consulta, então não é repetido aqui: material de Murat (contexto e arquitetura), ECC (modelo de auditoria), Waza health, claude-md-improver, melodic context-budget, neolab, Dean Peters, nayuta, Koylan, Addy. Para citá-las com link, abra a nota de pesquisa correspondente. Do Hermes, a fonte é o código e o exemplo de configuração da própria instalação (versão conferida v0.23.6): onde a documentação e o código discordam, vale o código.
+Citadas em outros arquivos da skill; as notas dizem que foram lidas, mas o link não foi conferido nesta consulta, então não é repetido aqui: material de Murat (contexto e arquitetura), ECC (modelo de auditoria), Waza health, claude-md-improver, melodic context-budget, neolab, Dean Peters, nayuta, Koylan, Addy, Anthropic, agentes eficazes, e as páginas memory e context-window da documentação do Claude Code (citadas como "Claude Code, doc memory"). Para citá-las com link, abra a nota de pesquisa correspondente. Do Hermes, a fonte é o código e o exemplo de configuração da própria instalação (versão conferida v0.23.6): onde a documentação e o código discordam, vale o código.
 
 ## 3. Números que pode repetir
 
@@ -150,6 +197,8 @@ Citadas em outros arquivos da skill; as notas dizem que foram lidas, mas o link 
 
 ## 5. Onde as fontes discordam e a regra adotada
 
+De base de conhecimento e de andaime: `base-de-conhecimento.md` §11 e `andaime.md` §8.
+
 | Tema | As fontes | Regra da skill, e por quê |
 |---|---|---|
 | Posição importa? | LitM vê curva em U (2023); Chroma não vê variação nas 11 posições | Regra crítica no começo ou no fim, sem número: LitM mediu documento, não instrução |
@@ -159,7 +208,7 @@ Citadas em outros arquivos da skill; as notas dizem que foram lidas, mas o link 
 | Ferramentas: remover, mascarar ou adiar | Manus contra carga sob demanda; Anthropic a favor da busca de ferramentas | Conjunto fixo por sessão, escolhido antes de começar; mudar só em sessão nova; adiar com marcador estável não quebra o cache. Máscara na geração não se aplica a quem não controla o modelo |
 | Só acrescentar ou editar o histórico | Manus (jul) acrescenta; Manus (out) troca resultado antigo por referência; Anthropic limpa em lote | Editar pouco e em lote; o cache por conversa é invariante no Hermes, com a compressão como exceção |
 | Busca de ferramentas no Hermes | Economia no Claude Code (padrão); relato de falha no Hermes | No Hermes, manter o padrão do código (`auto`) em agente novo; religar onde foi desligado só com teste no próprio agente |
-| Multiagente | Cognition 2025 contra; Anthropic a favor; Cognition 2026: só se a escrita ficar em fio único | Subagente só para ler ou revisar; um só escritor |
+| Multiagente | Cognition 2025 contra; Anthropic a favor; Cognition 2026: só se a escrita ficar em fio único; Anthropic, multiagente 2026: comece com um agente com skills e divida pelo contexto, não pelo papel (3 a 10 vezes mais tokens) | Um agente com skills primeiro; subagente só para ler ou revisar, ou para consulta que devolve muito texto inútil; um só escritor |
 | Quanto contexto ao subagente | Cognition 2025 tudo; ADK e Anthropic o mínimo; Cognition 2026 revisor sem contexto | Quem só lê recebe pouco; quem escreve em algo compartilhado recebe tudo |
 | Recitação do plano | Manus reescrevia a lista a cada passo (cerca de 1/3 das ações) e abandonou | Plano em arquivo, relido e atualizado por fase, não a cada passo |
 | Exemplos no prompt | Manus alerta contra histórico uniforme; Anthropic recomenda exemplos diversos | Compatíveis: um fala do rastro de execução, outro do prompt |
@@ -176,6 +225,6 @@ Citadas em outros arquivos da skill; as notas dizem que foram lidas, mas o link 
 
 - Escreva o número com a condição (modelo, tarefa, tamanho) e o nome curto da fonte entre parênteses; sem condição, não escreva o número.
 - Número sem fonte ou da tabela 4 vira "ponto de partida; meça no seu agente" ou [Chute].
-- Medição interna de empresa sobre o próprio produto (Anthropic, Manus, Cognition, HumanLayer, Google) é média confiança: sem replicação independente. Willison e os artigos acadêmicos são a exceção, com ressalva de modelo antigo.
+- Medição interna de empresa sobre o próprio produto (Anthropic, Manus, Cognition, HumanLayer, Google, Cursor, Chroma, Mem0, Zep, Letta) é média confiança: sem replicação independente. Willison e os artigos acadêmicos são a exceção, com ressalva de modelo antigo.
 - Quase todas as fontes vêm de agentes de código ou de uso geral; levar para um agente pessoal é inferência, não resultado medido.
 - Preço, versão e limiar de plataforma têm data: grave a data da conferência ao lado.

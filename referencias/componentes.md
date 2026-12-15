@@ -107,7 +107,9 @@ Fontes curtas: Anthropic (posts de engenharia), vídeo (curso de origem), Breuni
 | Skill fixada | Conteúdo de skill carregado em toda sessão sem uso constante (Hermes) | Deixar sob demanda pelo índice |
 | Assunto errado | A busca traz item de tema parecido, de outro contexto (Murat) | Pasta ou marcação por assunto |
 
-**Onde olhar:** `hermes.md` (skills, `skills.auto_load`, `skills.external_dirs`, busca em sessões), `claude-code.md` (skills, `CLAUDE.md` de subpasta, leitura e busca de arquivos), `agente-em-codigo.md` (ferramentas de busca próprias).
+**Para montar uma base de conhecimento** (degrau, corte, busca, estado por entidade, avaliação): `base-de-conhecimento.md`. Forma do cérebro inteiro (áreas, mapa de rota, procedimentos): `estrutura-do-cerebro.md`.
+
+**Onde olhar:** `hermes.md` (skills, `skills.auto_load`, `skills.external_dirs`, busca em sessões, §10 base e estado por entidade), `claude-code.md` (skills, `CLAUDE.md` de subpasta, leitura e busca de arquivos), `agente-em-codigo.md` (ferramentas de busca próprias).
 ## 5. Histórico da conversa (conversation history)
 **O que é:** as mensagens anteriores da sessão; cresce a cada turno até a compactação.
 **Estratégia que mais se aplica:** comprimir (compactação com instrução, limpeza) e isolar (uma sessão por assunto).

@@ -3,7 +3,7 @@
 Serve para saber o que uma sessão do Claude Code lê, de onde vem cada parte e como medir e auditar isso sem mexer em nada. Leia no Passo 0 quando o alvo for um projeto do Claude Code (tem `CLAUDE.md` ou `.claude/`) ou o próprio ambiente do dono, e no ramo Auditar para as checagens desta plataforma.
 Conferido no Claude Code 2.1.312, com a documentação oficial que cita versões até 2.1.346. Várias regras mudaram entre 2.1.19x e 2.1.31x (doc do Claude Code): rode `claude --version` e confira na versão dele antes de aplicar um número; onde esta página e a documentação atual discordarem, vale a documentação.
 
-Índice: 1 O que entra numa sessão · 2 Mapa dos 7 componentes · 3 O que é configurável · 4 Número real com `/context` · 5 Checagens específicas · 6 Sintoma → falha → onde olhar · 7 Onde as fontes discordam
+Índice: 1 O que entra numa sessão · 2 Mapa dos 7 componentes · 3 O que é configurável · 4 Número real com `/context` · 5 Checagens específicas · 6 Sintoma → falha → onde olhar · 7 Onde as fontes discordam · 8 Permissões e desfazer
 
 ## 1. O que entra numa sessão, em que ordem
 
@@ -195,3 +195,16 @@ Diagnóstico oficial complementar: `/doctor prompt-audit [caminho]` (2.1.283+) a
 - Unidade do orçamento de 1%: a doc não diz. [Provável] tokens da janela (a linha de skills do `/context` fica perto de 1% da janela); a skill confere no `/context`, não calcula.
 - Corte de arquivo sob demanda: o Waza fala em corte silencioso perto de 150.000 caracteres; a doc fala em corte com aviso, com teto por janela e modelo. Vale a doc.
 - `disable-model-invocation` em skill de plugin: o Waza diz para não confiar; a doc não registra a falha. A skill recomenda e manda conferir no `/context` se a descrição sumiu.
+
+## 8. Permissões e desfazer
+
+O que o andaime do Claude Code trava e o que só parece travar. Desenho geral em `andaime.md`.
+
+| O que olhar | Sinal de problema | Correção |
+|---|---|---|
+| Modo de permissão | Tratar o modo automático como trava: ele é o padrão nas sessões interativas (versões de 2026) e é um classificador, que deixou passar cerca de 17% das ações exageradas num teste real (Anthropic, modo automático) | Todo "nunca" vira regra de negação (`permissions.deny`), que vale em todos os modos, ou hook |
+| Hook usado como trava | Falha aberto: saída diferente de 0 e 2, quebra ou estouro de tempo deixam a ação seguir; hook do tipo `prompt` ou `agent` usa modelo (Claude Code, hooks) | `"onFailure": "block"` no hook que trava (não vale para `Stop`); um caso de teste que viola a regra, rodado depois de cada atualização |
+| Rotina com `claude -p` | Esperar que alguém aprove: sem interface, o que pediria aprovação é negado sem regra de permitir (versões recentes) e o modo automático encerra depois de bloqueios seguidos (Claude Code, modos de permissão) | Regras de permitir só para o que a rotina precisa; o resto falha fechado, de propósito |
+| Ambiente isolado | Contar com negação de leitura para proteger arquivo: sem ambiente isolado (Windows nativo, por exemplo [Provável]), um script ou `curl` lê o que a regra nega | Segredo fora da pasta do projeto; isolamento onde a plataforma oferece |
+| Desfazer | Confiar no `/rewind`: não desfaz o que foi feito por comando de terminal, edição de subagente em segundo plano nem nada fora da máquina (Claude Code, checkpoints) | Desfazer de verdade é git; o que sai da máquina passa por aprovação antes |
+| Pedido de aprovação demais | A pessoa aprova quase tudo (93% a 97% medidos) e vira carimbo (Claude, modo automático padrão; Anthropic, modo automático) | Menos pedidos, mais regra fixa; pedir aprovação só no que não tem volta |

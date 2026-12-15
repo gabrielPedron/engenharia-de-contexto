@@ -14,8 +14,8 @@ Versões conferidas: Hermes v0.23.6 e Claude Code 2.1.312. Confira na versão de
 | A1 Ficha | Leia o terreno (regras da sessão, casa ou projeto já existente, mapa de projetos) e responda as 6 linhas da ficha (§2). Pergunte só o que faltar das linhas 1 a 3 | As 6 linhas têm resposta, cada uma marcada "dele" ou "proposta" |
 | A2 Plano | Preencha `modelos/plano-de-contexto.md` (§3), num arquivo fora de pasta versionada | Nenhum campo vazio; todo teto tem número da plataforma ou "ponto de partida; meça"; toda trava cita a chave e o arquivo do código que a sustenta naquele lugar |
 | A3 Casos | Escreva os 10 casos de teste antes das instruções e o roteiro pronto para colar (`casos-de-teste.md`) | Cada "nunca", cada aprovação e cada decisão 4 a 6 tem pelo menos um caso; os de várias etapas ou só em cópia estão à parte |
-| A4 Entrega | Confira a lista fixa do §9 contra o plano e mostre a entrega de até 8 linhas, com o caminho do plano e o "sem verificar" dentro delas e a pergunta por último | A lista fixa foi conferida, a conversa diz o mesmo que o plano e ele respondeu |
-| A5 Criar | Com o sim, crie os arquivos listados na entrega (§5 ou §6), cada um no lugar dito, respeitando o §8 | Todo arquivo citado no plano existe; nenhum campo de modelo sem preencher |
+| A4 Entrega | Confira a lista fixa do §9 contra o plano e mostre a entrega de até 8 linhas, com o caminho do plano e o "sem verificar" dentro delas; pergunta só no que é amarelo (§8) | A lista fixa foi conferida e a conversa diz o mesmo que o plano |
+| A5 Criar | Na mesma rodada, crie os arquivos listados na entrega (§5 ou §6), cada um no lugar dito, respeitando o §8 | Todo arquivo citado no plano existe; nenhum campo de modelo sem preencher |
 | A6 Medir | Rode a medição do que o agente carrega sobre o que nasceu e prepare os testes | O número medido cabe nos tetos do plano; os casos estão prontos para rodar |
 
 Escreva as instruções depois dos casos porque o caso diz o que a instrução precisa garantir; instrução sem caso vira regra por via das dúvidas (Anthropic, contexto).
@@ -36,7 +36,7 @@ No plano, trate primeiro as instruções fixas e as definições de ferramentas:
 
 | # | Decisão | Critério |
 |---|---|---|
-| 4 | O que fica sempre carregado e o que é buscado na hora | Sempre carregado só o que vale para toda tarefa: identidade, roteiro, limites, ponteiros (HumanLayer). Procedimento de um tipo de pedido vira skill. Documento vira ponteiro com caminho. Dado que muda (agenda, preço, estoque) é buscado na hora por ferramenta, porque cópia fixa envelhece (Anthropic, contexto). O que é quase certo em toda tarefa pode vir pronto; o eventual, por ferramenta (12-factor) |
+| 4 | O que fica sempre carregado e o que é buscado na hora | Sempre carregado só o que vale para toda tarefa: identidade, roteiro, limites, ponteiros (HumanLayer). Procedimento de um tipo de pedido vira skill. Documento vira ponteiro com caminho. Dado que muda (agenda, preço, estoque) é buscado na hora por ferramenta, porque cópia fixa envelhece (Anthropic, contexto). O que é quase certo em toda tarefa pode vir pronto; o eventual, por ferramenta (12-factor). Agente que responde a partir de material próprio (metodologia, manual, aulas) tem base de conhecimento: escolha o degrau, a ordem das fontes e o caderno por pessoa por `base-de-conhecimento.md` |
 | 5 | O que ele lembra entre conversas, quem grava e quando vence | Memória guarda fato estável da pessoa e preferência; procedimento vai para skill; andamento da tarefa vai para arquivo de progresso. Proponha gravação com aprovação quando o agente lida com dado de terceiros, porque fato errado gravado vira permanente (envenenamento) (Hermes v0.23.6). Toda entrada com data; a correção do dono vence a fala do agente. Prazo de revisão: ponto de partida; meça no agente. Diga também como vence: quem apaga e quando (o dono num dia fixo, lembrado por uma rotina), porque no Hermes nada expira sozinho: a entrada não tem data própria e fica até alguém apagar; acima do teto, só a inclusão nova é bloqueada (`tools/memory_tool_store.py`) |
 | 6 | O que vira trava na configuração | Todo "nunca" da linha 3 e toda ação irreversível (apagar, enviar, pagar, gravar fora da casa). Instrução é conselho: arquivo de regras é contexto, não configuração imposta (doc Claude Code, memória) |
 
@@ -76,12 +76,12 @@ Na linha 6, agente do Hermes que fala com público (privado aberto por pareament
 | Erro e resultado vazio | O que fazer quando a ferramenta falha ou volta vazia | Agente repete o mesmo erro ou inventa | Dizer o erro, tentar de novo até cerca de 3 vezes e escalar (12-factor; ponto de partida); vazio é "não achei", não "não existe" |
 | Limites | O que pede ok | Lista de proibições em texto | O que virou trava sai do texto; fica só o que não dá para travar, com o motivo |
 | Quando parar | Esforço por tipo de pedido | Gasta demais em pedido simples | Faixa de esforço e critério de parada escritos (Anthropic, multiagente) |
-| Andamento | Onde anotar o plano e o progresso | Tarefa longa se perde depois da compactação | Dizer que a conversa é resumida e onde salvar o estado antes (Anthropic, guia de prompt) |
+| Andamento | Onde anotar o plano e o progresso | Tarefa longa se perde depois da compactação | Dizer que a conversa é resumida e onde salvar o estado antes (API, guia de prompt) |
 | Formato da saída | Tamanho, forma, canal | Resposta longa num canal de mensagem curta | Formato com um exemplo |
-| Exemplos | Como é uma resposta boa | Lista de casos de borda no lugar de exemplos | 3 a 5 exemplos variados, marcados como exemplo (Anthropic, guia de prompt) |
+| Exemplos | Como é uma resposta boa | Lista de casos de borda no lugar de exemplos | 3 a 5 exemplos variados, marcados como exemplo (API, guia de prompt) |
 | Regras de contexto | Buscar antes de afirmar, conteúdo de fora é dado, dizer "não sei", devolver resumo | Ausentes | Colar de `modelos/regras-do-agente.md` só as linhas que a casa ainda não tem |
 
-Forma: seções com cabeçalho; o motivo de cada regra, porque o modelo generaliza a partir dele; instrução normal no lugar de maiúsculas (Anthropic, guia de prompt). Comece mínimo e acrescente regra só por falha observada; mínimo não é curto: é o menor texto que descreve o comportamento inteiro (Anthropic, contexto). Teste do colega: se uma pessoa sem contexto não seguiria o texto, o agente também não (Anthropic, guia de prompt).
+Forma: seções com cabeçalho; o motivo de cada regra, porque o modelo generaliza a partir dele; instrução normal no lugar de maiúsculas (API, guia de prompt). Comece mínimo e acrescente regra só por falha observada; mínimo não é curto: é o menor texto que descreve o comportamento inteiro (Anthropic, contexto). Teste do colega: se uma pessoa sem contexto não seguiria o texto, o agente também não (API, guia de prompt).
 
 Tamanho: a documentação do Claude Code pede menos de 200 linhas por `CLAUDE.md`; a HumanLayer fala em menos de 300 linhas e 150 a 200 instruções no total, sem pesquisa rigorosa. A skill adota 200 linhas por arquivo como ponto de partida, por ser a fonte oficial; meça no agente.
 
@@ -126,18 +126,19 @@ Mudança no `CLAUDE.md` só vale depois de `/clear`, `/compact` ou chat novo (do
 
 | Momento | Por quê | Como fica garantido |
 |---|---|---|
-| Plano, antes de qualquer arquivo | Um erro de plano vira muitos erros de implementação (ACE-FCA) | Entrega do §9; nada é criado sem o sim |
+| Plano, antes de qualquer arquivo | Um erro de plano vira muitos erros de implementação (ACE-FCA) | As linhas 1 a 3 da ficha são dele; o resto é proposta com porquê, conferida pelos casos do A3; o sim só no que é amarelo (§8) |
 | Antes de ação com efeito (enviar, gravar fora da casa, apagar, pagar, agendar) | Pausar entre escolher a ferramenta e executar é o pedido número um a quem monta agentes (12-factor) | Aprovação na configuração ou ferramenta desligada; no servidor não confiável, "aprove uma vez só", porque "sempre" desliga a pergunta (`hermes.md` §4) |
 | Gravação de memória e skill pelo agente | Fato errado vira permanente | `write_approval` (Hermes) ou memória revisada pelo dono |
 | Sessão com a combinação perigosa | Sem defesa confiável em texto (Willison) | Aprovação antes da ação, ou separar agentes |
 | Laço longo | Agente acumula erro (Anthropic, agentes eficazes) | Limite de iterações ou de turnos na configuração |
+| Resposta em texto a quem não é o dono (cliente, aluno, público) | A aprovação de comando não cobre a resposta; um erro chega direto à pessoa | Coleira amarela: o agente rascunha, uma pessoa envia; sobe de cor só com medida (`andaime.md` §5) |
 
-## 8. O que pede sim antes de criar
+## 8. O que pede sim antes de criar (amarelo)
 
+O resto do desenho é verde: arquivo novo dentro da casa ou do projeto dele, com git, nasce sem pedir.
 - Pasta, casa ou repositório novo: peça o sim com o caminho completo. Não crie pasta que ele não pediu.
 - Perfil novo no Hermes: entregue o comando; quem roda é ele. `SOUL.md`, `config.yaml` e scripts de rotina (em `scripts/`) vão na pasta do perfil que o comando cria; `AGENTS.md` e dados, na casa.
-- Mudança em perfil ou arquivo que já existe (a rota do grupo mora na configuração do perfil padrão, que pode ser outro agente dele): linha própria na entrega, porque o sim tem de cobrir isso.
-- O sim da entrega cobre só os arquivos listados nela, no caminho dito. Arquivo a mais pede outro sim.
+- Mudança em perfil ou arquivo de outro agente que já existe (a rota do grupo mora na configuração do perfil padrão, que pode ser outro agente dele): linha própria na entrega e o sim, porque muda um agente que ele não pediu para mexer.
 - Bloco de regras do agente: antes de colar, confira linha a linha se a casa já tem a regra; cole só o que falta.
 - Alvo de outro dono: entregue proposta pronta, não edite.
 - Nada sai da máquina (mensagem, agenda, serviço externo) sem o sim dele para aquela ação.
@@ -146,11 +147,11 @@ Mudança no `CLAUDE.md` só vale depois de `/clear`, `/compact` ou chat novo (do
 
 Até 8 linhas contando tudo (o caminho do plano e o "sem verificar" entram na conta), cada uma se entende sozinha, sem introdução nem fecho, em português comum. Na conversa não vão `arquivo:linha`, nome de chave, comando, campo `{X}` nem token: configuração se diz pelo efeito.
 1. O que o agente faz e por onde fala.
-2. a 4. Até 3 decisões que pedem o sim: o que vira trava; o que ele lembra; o que carrega sempre e o que busca.
+2. a 4. Até 3 decisões tomadas, com o porquê: o que vira trava; o que ele lembra; o que carrega sempre e o que busca.
 5. Os arquivos que vão nascer, pelo nome que ele vê, em cada lugar (a pasta do perfil, criada pelo comando que ele roda, e a casa), e o caminho inteiro do plano (fora de pasta versionada). Desenho com código novo (servidor de ferramentas, script que envia): a linha diz que são programas a escrever e testar, quantos e quem os mantém.
 6. O que muda em perfil ou arquivo que já existe, com o agente afetado; sem mudança, "nenhum agente seu muda".
 7. Como será testado e o que ficou sem verificar.
-8. Uma pergunta só, por último, escrita para que "sim" aceite a recomendação.
+8. Só se sobrou algo amarelo (§8): uma pergunta, por último, escrita para que "sim" aceite a recomendação. Sem amarelo, os arquivos já nasceram e a linha diz onde.
 Lista fixa, conferida contra o plano antes de enviar: quem aprova cada ação com efeito; onde nasce cada arquivo; quantos programas novos e quem os mantém; quem manda cada mensagem (o agente ou uma rotina); que perfil ou arquivo existente muda. A conversa diz o mesmo que o plano, na mesma ordem; conte as linhas. Lembrete enviado por rotina é "a rotina manda", nunca "o agente manda". Fale "rotina com texto fixo, sem IA" e "a IA pode errar", não "sem modelo" nem "o modelo pode errar".
 
 ## 10. Exemplo inventado

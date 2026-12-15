@@ -11,6 +11,9 @@ Cada campo tem uma linha de instrução em itálico. Apague a instrução ao pre
 - Aprovação antes de seguir: *em que passo ele aprova (plano, envio, gravação).*
 - Fixo e buscado: *proposta da skill, com o porquê em uma linha.*
 - Memória entre conversas: *o que lembra, quem grava, quando vence e como vence: quem apaga e quando (no Hermes nada expira sozinho).*
+- Base de conhecimento: *se responde a partir de material próprio: o degrau, a ordem das fontes (base, depois "não sei"; internet só se o dono quiser) e, com várias pessoas, o caderno por pessoa e de onde vem o id (`referencias/base-de-conhecimento.md`). Sem material próprio: "não tem".*
+- Estrutura do cérebro: *papel, mapa de rota (uma linha por área, com "abra quando"), áreas, procedimentos e, só se houver entidade que volta, o estado por entidade (`referencias/estrutura-do-cerebro.md` §2).*
+- Coleira: *a cor de partida de cada ação com efeito (verde, amarela, vermelha) e a medida para subir; resposta em texto a quem não é o dono começa amarela (`referencias/andaime.md` §5).*
 
 ## 2. Os 7 componentes
 *Um teto por linha, em tokens: o número da plataforma com a fonte ou, onde não há, "ponto de partida; meça". Com mais de um perfil, uma tabela por perfil, com as mesmas colunas.*

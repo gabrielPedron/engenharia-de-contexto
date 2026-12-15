@@ -26,25 +26,25 @@ Guardar fora da janela para trazer de volta depois. Só ajuda se o agente puxar 
 
 **Rascunho dentro da janela x arquivo fora dela.** Espaço para raciocinar não é persistência: a ferramenta "think" só acrescenta o pensamento ao registro da conversa, então o texto fica dentro da janela e some na compactação (Anthropic, think tool). Regra adotada: para pensar antes de agir, use raciocínio estendido ou pausa de conferência; para guardar, use arquivo. A própria Anthropic hoje recomenda o raciocínio estendido no lugar da ferramenta "think" na maioria dos casos (Anthropic, think tool, nota de 2025-12).
 
-**Arquivo de regras** (memória procedural): entra no início de toda sessão. Leva só o que vale para qualquer tarefa: o quê, o porquê e o como do projeto; o resto vai para arquivos por assunto, com ponteiro (HumanLayer, CLAUDE.md). Calibrar o texto é assunto de `instrucoes.md`.
+**Arquivo de regras** (memória procedural): entra no início de toda sessão. Leva só o que vale para qualquer tarefa: o quê, o porquê e o como do projeto; o resto vai para arquivos por assunto, com ponteiro (HumanLayer, arquivo de regras). Calibrar o texto é assunto de `instrucoes.md`.
 
 **Memória**, três tipos (LangChain; Lance Martin):
 - fatos (semântica): o que é verdade sobre o usuário ou o domínio;
 - episódios (episódica): como algo parecido foi feito antes; servem de exemplo;
 - procedimentos (procedural): instruções permanentes, isto é, o arquivo de regras.
 
-**Estado e plano em arquivo**: plano, lista de itens verificáveis e arquivo de progresso, relidos no começo de cada sessão (Anthropic, ferramentas de longa duração; Manus).
+**Estado e plano em arquivo**: plano, lista de itens verificáveis e arquivo de progresso, relidos no começo de cada sessão (Anthropic, andaimes longos; Manus).
 
 | O que olhar | Sinal de problema | Correção |
 |---|---|---|
 | Onde vive o plano | Só na conversa; some depois de compactar | Gravar o plano em arquivo logo no começo e reler ao retomar (Anthropic, multiagente) |
-| Nota de progresso | Falta o feito, o testado, os problemas ou o próximo passo | Gabarito fixo atualizado ao fim de cada sessão (Anthropic, ferramentas de longa duração) |
-| Critério de pronto | O agente declara a tarefa feita cedo | Lista de itens verificáveis, todos começando como não feitos (Anthropic, ferramentas de longa duração) |
-| Formato do estado | Itens somem ou são reescritos | Estrutura com um único campo editável e regra de nunca remover item, com o motivo (Anthropic, ferramentas de longa duração) |
+| Nota de progresso | Falta o feito, o testado, os problemas ou o próximo passo | Gabarito fixo atualizado ao fim de cada sessão (Anthropic, andaimes longos) |
+| Critério de pronto | O agente declara a tarefa feita cedo | Lista de itens verificáveis, todos começando como não feitos (Anthropic, andaimes longos) |
+| Formato do estado | Itens somem ou são reescritos | Estrutura com um único campo editável e regra de nunca remover item, com o motivo (Anthropic, andaimes longos) |
 | Frequência de atualizar o plano | Parte grande das ações só reescreve a lista | Atualizar por fase, não a cada passo (Lance Martin sobre o Manus) |
 | Memória: data e validade | Fato sem data; fato que contradiz o estado atual | Data absoluta, validade, expirar; invalidar a versão velha em vez de manter as duas (Murat, memória) |
 | Memória: crescimento | Só cresce; entradas repetidas ou contraditórias | Uma entrada por fato; consolidação periódica (LangChain; Murat, memória) |
-| Memória: escopo | Temporário, da sessão e permanente no mesmo lugar | Separar por escopo e validade (ADK, estado) |
+| Memória: escopo | Temporário, da sessão e permanente no mesmo lugar | Separar por escopo e validade (Google ADK, docs) |
 | Memória gravada pelo agente | Grava a própria fala ou preferências sem revisão; texto com cara de ordem | Aprovação ou revisão antes de gravar; conteúdo gravado é dado, não ordem (Murat, arquivos; Murat, superfície de instrução) |
 | Memória reescrita inteira | O arquivo encolhe de uma vez a cada sessão | Entradas itemizadas, atualização por acréscimo ou troca de item (Murat, auto-melhoria) |
 
@@ -71,7 +71,7 @@ Dar ao agente o que ele precisa para este passo, não tudo. A pergunta-chave é 
 | Quantos trechos entram por busca | Dezenas de trechos sem ganho de acerto | Reordenar por relevância e cortar a lista: mais documentos rendem pouco (Lost in the Middle) |
 | Versões parecidas na base ou na memória | Resposta confiante com dado vencido | Remover duplicatas, datar, apagar a versão antiga: trecho quase certo derruba o acerto (Chroma) |
 | Jeito de buscar | Consultas longas que voltam vazias; mesma busca repetida | Começar curto e amplo, avaliar, afunilar (Anthropic, multiagente) |
-| Memória injetada | Memória inteira em toda chamada, crescendo | Fixo só o universal; o resto buscado; combinar pré-carga por semelhança com busca por ferramenta (ADK, memória) |
+| Memória injetada | Memória inteira em toda chamada, crescendo | Fixo só o universal; o resto buscado; combinar pré-carga por semelhança com busca por ferramenta (Google ADK, docs) |
 | Memória do assunto errado | Recupera item de tema parecido, mas de outro contexto | Marcar domínio ou origem na entrada e filtrar na leitura (Murat, memória) |
 | Ferramentas e skills que o agente vê | Muitas carregadas, poucas usadas; escolha errada | Kit por agente, escolhido antes da sessão; não trocar no meio, porque quebra o cache e deixa chamadas antigas órfãs (Manus; equipe do Claude Code, cache) |
 
@@ -99,7 +99,7 @@ Reduzir tokens mantendo o que importa ao trabalho em curso (vídeo). Os três mo
 
 **Últimas mensagens literais**: o vídeo dá 10 como exemplo; o Hermes protege no mínimo 20 por padrão (vídeo; Hermes v0.23.6). Ponto de partida; meça no seu agente.
 
-**Limpar em lote.** Cada edição do histórico invalida o cache dali em diante; limpe de uma vez, com ganho mínimo (Anthropic, edição de contexto). Por isso o Hermes vem com a poda proativa desligada (Hermes v0.23.6).
+**Limpar em lote.** Cada edição do histórico invalida o cache dali em diante; limpe de uma vez, com ganho mínimo (API, edição de contexto). Por isso o Hermes vem com a poda proativa desligada (Hermes v0.23.6).
 
 **Compressão restaurável.** Ao tirar um conteúdo, deixe sempre o caminho ou o link para buscar de novo; compressão sem volta é risco, porque não se sabe o que será decisivo depois (Manus).
 
@@ -121,7 +121,7 @@ Reduzir tokens mantendo o que importa ao trabalho em curso (vídeo). Os três mo
 | Tentativas erradas visíveis | O agente insiste no caminho errado | Sessão nova com resumo limpo, cortando antes do ponto onde o erro entrou (Breunig; Murat, degradação) |
 
 Quando não comprimir: conversa curta que cabe com folga; resultado ainda em uso na rodada atual (Murat, otimização).
-Custo: compactação agressiva perde contexto sutil cuja importância só aparece depois (Anthropic, contexto); cada edição quebra o cache (Anthropic, edição de contexto).
+Custo: compactação agressiva perde contexto sutil cuja importância só aparece depois (Anthropic, contexto); cada edição quebra o cache (API, edição de contexto).
 
 ## 5. Compactação automática por plataforma
 
@@ -143,6 +143,8 @@ Dar a uma parte do trabalho uma janela própria e limpa; volta só o resumo (ví
 - Frentes independentes, que rodam em paralelo; leitura ou busca volumosa (Anthropic, multiagente).
 - Revisão: um revisor com janela limpa acha mais erro por não herdar o contexto do autor (Cognition 2026).
 - Uma sessão por assunto: o assunto anterior contamina o atual (Breunig).
+
+Ponto de partida de 2026: um agente com skills sob demanda; dividir só quando o contexto de uma parte atrapalha a outra, há partes independentes em paralelo, ou ferramentas e instruções entram em conflito. Divida pelo contexto que cada parte precisa, não pelo papel (planejador, executor, revisor viram telefone sem fio); vários agentes gastam de 3 a 10 vezes mais tokens (Anthropic, multiagente 2026).
 
 **Quando não usar**
 - Tarefa sequencial, simples, de um arquivo só, ou que precisa do mesmo contexto entre passos (Anthropic, multiagente; guia de prompt da Anthropic).

@@ -54,7 +54,7 @@ Erro (alucinação, resultado ruim de ferramenta, inferência errada) entra no c
 | Hermes: mesma ferramenta repetida com erro na mesma sessão | Contagem por `tool_name` alta numa sessão; contagem de resultados com o mesmo marcador de erro | `/new` no tópico; regra no `AGENTS.md` da casa com a ferramenta certa para o caso |
 | Hermes: revisão em segundo plano | Linhas "Background review complete ... result=memory\|skill" no `logs/agent.log`; `memories/MEMORY.md` ou `skills/` mudados sem pedido | Apagar a entrada errada; propor `memory.write_approval` e `skills.write_approval` ligados (o dono decide) (Hermes, background_review.py) |
 | Hermes ou Claude Code: afirmação negativa virou regra | Memória ou skill dizendo "X não funciona", "X desconectado", "falta login" | Trocar pela correção (comando ou configuração), conferida na fonte; a constatação velha endurece em recusa (Hermes, background_review.py) |
-| Claude Code: correção repetida sem resultado | Terceira correção do mesmo ponto na mesma sessão | `/clear` e pedido novo que já traga o que se aprendeu (Claude Code, doc best-practices); erro gravado em memória: editar pelo `/memory` |
+| Claude Code: correção repetida sem resultado | Terceira correção do mesmo ponto na mesma sessão | `/clear` e pedido novo que já traga o que se aprendeu (Claude Code, boas práticas); erro gravado em memória: editar pelo `/memory` |
 | Resumo ou memória citados como fato | Resumo automático ou nota do agente usados como prova ("já fiz X") | Conferir na fonte antes de repetir; marcar origem e data (ECC) |
 
 Regras da correção:
