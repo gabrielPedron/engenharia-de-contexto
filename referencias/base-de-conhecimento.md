@@ -38,7 +38,8 @@ O agente só acha o que está escrito. Regra que existe só na cabeça de algué
 
 - **Estrutura primeiro:** pastas por assunto, mapa em cada pasta, nome que diz o conteúdo, e no topo de cada arquivo data, dono e situação (vale, substituído) (Anthropic, contexto).
 - **Contexto no pedaço:** cada pedaço precisa dizer de onde vem (documento, assunto, período). Pedaço sem isso é buscado e lido errado; no teste da Anthropic, uma ou duas frases de contexto antes de indexar cortaram cerca de um terço das buscas falhas (Anthropic, contextual retrieval).
-- **Corte pela estrutura** (seção, pergunta e resposta, passo), com cada pedaço inteligível sozinho. Não há tamanho de pedaço universal, e o corte "por sentido", mais caro, raramente ganha do corte simples (Chroma e Vectara, corte). Comece pelo padrão da ferramenta e meça (§8).
+- **Corte pela estrutura** (seção, pergunta e resposta, passo), com cada pedaço inteligível sozinho. Não há tamanho de pedaço universal, e o corte "por sentido", mais caro, raramente ganha do corte simples (Chroma e Vectara, corte). Comece pelo padrão da ferramenta e meça: duas ou três variantes lado a lado (coleções separadas do mesmo material), e o conjunto de ouro (§8) decide (Hawk, RAG em 5 passos).
+- **Camada de texto extraído:** antes de cortar, cada fonte (PDF, documento, planilha) vira texto num formato único, uma entrada por página ou seção, com etiquetas. É dela que o índice se reconstrói e é nela que se confere o que a busca deveria ter achado (Hawk, RAG em 5 passos).
 - **Etiquetas em cada pedaço:** assunto, nível da pergunta (§5), data, situação, fonte com link, público. Elas viram filtro na busca.
 - **Dado estruturado não vai para busca por semelhança:** preço, tabela e cadastro pedem consulta exata (planilha, banco, ferramenta); pedaço que mistura linhas de tabela devolve o número errado.
 - **Cadastro que precisa ser achado pelo sentido** (catálogo para recomendar, casos parecidos): o texto indexado é uma descrição em linguagem comum montada a partir dos campos, escrita como alguém perguntaria; os campos duros (região, tipo, dono) vão como etiquetas de filtro, e o valor exato (preço, estoque) vem da fonte exata na hora de responder (Brito, RAG com Spring AI).
@@ -48,10 +49,11 @@ O agente só acha o que está escrito. Regra que existe só na cabeça de algué
 
 - **Entenda a pergunta antes de buscar:** assunto, nível e quem pergunta. Ponha no mapa um **glossário de intenções**: as frases que a clientela usa e o arquivo que responde ("não sobra dinheiro", "estou no prejuízo" → arquivo de preço e margem). É a versão sem programa da reescrita da pergunta; monte com perguntas reais.
 - **Busca híbrida** (degrau 3): palavra exata (BM25) mais sentido (vetores). Nome próprio, código e sigla só a palavra exata acha (Anthropic, contextual retrieval).
-- **Reordenar e cortar:** traga muitos candidatos, reordene (reranking) e ponha na janela só os melhores, os mais relevantes primeiro (Anthropic, contextual retrieval; LitM). Quantos: comece com 10 a 20 e meça; mais trechos ajudam até um ponto e depois pioram (Databricks).
+- **Documento hipotético (HyDE):** o modelo escreve a resposta que esperaria achar, e a busca usa esse texto em vez da pergunta. Ajuda quando a pergunta e o material usam palavras diferentes, ao custo de uma chamada de modelo e de tempo em cada busca; teste contra a busca híbrida, que é mais barata (Hawk, RAG em 5 passos).
+- **Reordenar e cortar:** traga muitos candidatos, reordene (reranking) e ponha na janela só os melhores, os mais relevantes primeiro (Anthropic, contextual retrieval; LitM). Quantos: comece com 10 a 20 e meça; mais trechos ajudam até um ponto e depois pioram (Databricks). Corte por semelhança mínima também serve: comece alto e baixe só se faltar trecho; o número depende do modelo de vetor (Hawk, RAG em 5 passos).
 - **Filtro antes do sentido:** pessoa, público, data, situação e regra de negócio que dá para filtrar (mesma região, fora do que a pessoa já tem, só o que está no catálogo) filtram antes da busca por semelhança. Regra que vira filtro é trava; a mesma regra só no prompt é instrução (`andaime.md`). O identificador da pessoa vem do canal, nunca do texto da mensagem (OWASP LLM08).
 - **Quando quem pergunta é um evento** (pedido novo, cadastro novo), o programa monta a consulta em linguagem comum com os dados do evento ("passeios ligados a X em Y"), porque o índice compara com texto escrito assim; campo solto como consulta acha mal (Brito, RAG com Spring AI).
-- **Busca decidida pelo agente:** ele refaz a consulta quando volta fraco, com critério de parada escrito (Anthropic, multiagente).
+- **Busca decidida pelo agente:** ele refaz a consulta quando volta fraco, com critério de parada escrito (Anthropic, multiagente). A consulta que chega na busca é a do agente, não a da pessoa: registre as consultas para depurar. Parâmetro que ele não deve mexer (corte, filtro, quantidade) fica fixo no código, fora da ferramenta: exposto com um padrão documentado, o modelo muda quando não acha (no vídeo, baixou o corte de 0,70 para 0,60 sozinho), e "não mude" escrito é instrução, não trava (Hawk, RAG em 5 passos).
 
 ## 5. Responda
 
@@ -105,8 +107,10 @@ O agente melhora pelo que não soube. Cada correção do especialista vira mudan
 | "Não sei" certo | Pergunta fora da base volta "não tenho isso"? | Regra, caso de teste, fila de lacunas |
 | Sem vazamento | Pergunta sobre outra pessoa volta vazia? | Trava do caderno (§6) |
 
+- **Sem perguntas reais:** um modelo pode gerar o conjunto a partir do material, com perguntas elaboradas como alguém faria (não "qual é o nome de X"), e quem sabe revisa antes de valerem (Hawk, RAG em 5 passos).
 - Julgue passa ou falha, não nota de 1 a 10; métrica genérica de texto não serve para julgar resposta (Hamel, avaliações). Juiz por modelo ajuda a escalar; confira uma amostra à mão.
 - Rode antes e depois de cada mudança, uma mudança por vez (ramo D, `casos-de-teste.md`).
+- **Modelo por último:** com a busca medida, rode o conjunto com o melhor modelo para saber o teto; depois desça para o mais barato que ainda passa, ajustando o prompt. Ajuste fino de prompt é o último passo, não o primeiro (Hawk, RAG em 5 passos).
 
 ## 9. Segurança
 
@@ -128,6 +132,7 @@ O agente melhora pelo que não soube. Cada correção do especialista vira mudan
 | Citação | Resposta sem fonte; link errado | Etiqueta de fonte e caso de teste |
 | "Não sei" | Inventa quando a base não cobre | Regra, caso de teste e fila de lacunas |
 | Estado | Memória única para todas as entidades; caderno aberto por nome ou por parâmetro que o modelo escolhe | Caderno por identificador do canal, com trava (§6) |
+| Parâmetros da busca | O agente muda corte, filtro ou quantidade sozinho; ninguém vê as consultas que ele faz | Parâmetro fixo no código, fora da ferramenta; registro das consultas (§4) |
 | Escrita na base | Agente ou quem conversa gravam direto na base | Só o dono grava; o resto entra pela fila (§7) |
 | Manutenção | Sem dono, sem data, sem situação; lacunas sem fila | Dono, datas, ciclo da lacuna (§7) |
 | Avaliação | Mudança na base sem perguntas de antes e depois | Conjunto de ouro (§8) |

@@ -8,7 +8,7 @@ Fontes pelo nome curto; links em `fontes.md`. Detalhe por plataforma em `hermes.
 
 ## 1. O que é
 
-Agente é modelo mais andaime: tudo o que não é o modelo (instruções, ferramentas, permissões, ganchos, ambiente isolado, verificação, ajudantes, memória em arquivo, laço e rotinas) (LangChain, anatomia; Böckeler; Schmid). O laço básico: reunir contexto, agir, conferir e repetir (Anthropic, Agent SDK).
+Agente é modelo mais andaime: tudo o que não é o modelo (instruções, ferramentas, permissões, ganchos, ambiente isolado, verificação, ajudantes, memória em arquivo, laço e rotinas) (LangChain, andaime; Böckeler; Schmid). O laço básico: reunir contexto, agir, conferir e repetir (Anthropic, Agent SDK).
 
 - A engenharia de contexto decide o que o modelo lê; o andaime decide o que ele pode fazer, quando para e como descobre que errou. Esta skill cuida dos dois porque um sem o outro falha: regra lida sem trava é conselho, e trava sem contexto bom só bloqueia.
 - A própria documentação do Claude Code separa o que **o modelo decide** (prompt, `CLAUDE.md`, skill, o classificador do modo automático) do que **o programa garante** (hook, regra de negação, configuração gerenciada) (Claude Code, boas práticas). É a diferença entre instrução e trava, com nome oficial.
@@ -41,7 +41,7 @@ Dois eixos para olhar qualquer andaime (Böckeler):
 
 ## 4. Verificação
 
-Dar ao agente um jeito de conferir o próprio trabalho é a alavanca mais citada (Hashimoto; HumanLayer, andaime; Anthropic, Agent SDK; Claude Code, boas práticas). A falha mais comum é declarar vitória cedo: marcar pronto sem conferir de ponta a ponta (Anthropic, andaimes longos; LangChain, deep agents).
+Dar ao agente um jeito de conferir o próprio trabalho é a alavanca mais citada (Hashimoto; HumanLayer, andaime; Anthropic, Agent SDK; Claude Code, boas práticas). A falha mais comum é declarar vitória cedo: marcar pronto sem conferir de ponta a ponta (Anthropic, andaimes longos; LangChain, andaime).
 
 - **Ordem dos verificadores:** regra conferida por programa primeiro; conferência visual depois; juiz por modelo por último, porque é menos certo e custa (Anthropic, Agent SDK; Böckeler).
 - **Critério de pronto em arquivo,** conferido por script antes de fechar; no Claude Code, hook de fim (`Stop`) que devolve o erro e manda continuar (Claude Code, boas práticas).

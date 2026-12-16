@@ -108,6 +108,7 @@ Lida = lida inteira; parcial = só as seções do tema ou o resumo do artigo; bu
 | NotebookLM | https://support.google.com/notebooklm/answer/16213268 | sim |
 | Chroma e Vectara, corte | https://www.trychroma.com/research/evaluating-chunking ; https://arxiv.org/abs/2410.13070 | Chroma: sim; Vectara: busca |
 | Brito, RAG com Spring AI | https://www.youtube.com/watch?v=PZS9PS8rnc4 (vídeo, 2026) | sim, pela transcrição |
+| Hawk, RAG em 5 passos | https://www.youtube.com/watch?v=LZoLvV7p25A (vídeo); o HyDE que ele usa: https://arxiv.org/abs/2212.10496 | vídeo: sim, pela transcrição; HyDE: só o título |
 | ClashEval | https://arxiv.org/abs/2404.10198 | sim |
 | OWASP LLM08 | https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/ | sim |
 | Sufficient Context | https://arxiv.org/abs/2411.06037 | busca |
@@ -115,8 +116,7 @@ Lida = lida inteira; parcial = só as seções do tema ou o resumo do artigo; bu
 | Ragas | https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/ | sim |
 | PoisonedRAG | https://arxiv.org/abs/2402.07867 | sim |
 | Disputa Mem0, Zep e Letta | https://arxiv.org/abs/2504.19413 ; https://www.getzep.com/blog/lies-damn-lies-statistics-is-mem0-really-sota-in-agent-memory/ ; https://www.letta.com/blog/benchmarking-ai-agent-memory | Letta: busca |
-| LangChain, anatomia | https://www.langchain.com/blog/the-anatomy-of-an-agent-harness | sim |
-| LangChain, deep agents | https://langchain.com/blog/improving-deep-agents-with-harness-engineering | sim |
+| LangChain, andaime | https://www.langchain.com/blog/the-anatomy-of-an-agent-harness ; https://langchain.com/blog/improving-deep-agents-with-harness-engineering | sim |
 | Böckeler | https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html | sim |
 | Schmid | https://www.philschmid.de/agent-harness-2026 | sim |
 | Hashimoto | https://mitchellh.com/writing/my-ai-adoption-journey | sim |
