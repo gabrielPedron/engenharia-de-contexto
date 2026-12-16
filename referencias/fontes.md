@@ -106,8 +106,8 @@ Lida = lida inteira; parcial = só as seções do tema ou o resumo do artigo; bu
 | GraphRAG-Bench | https://arxiv.org/abs/2506.05690 | sim |
 | Meta, especialistas | https://engineering.fb.com/2026/09/02/ml-applications/organizational-second-brain-ai-learns-from-experts/ | sim |
 | NotebookLM | https://support.google.com/notebooklm/answer/16213268 | sim |
-| Chroma, corte | https://www.trychroma.com/research/evaluating-chunking | sim |
-| Vectara, corte | https://arxiv.org/abs/2410.13070 | busca |
+| Chroma e Vectara, corte | https://www.trychroma.com/research/evaluating-chunking ; https://arxiv.org/abs/2410.13070 | Chroma: sim; Vectara: busca |
+| Brito, RAG com Spring AI | https://www.youtube.com/watch?v=PZS9PS8rnc4 (vídeo, 2026) | sim, pela transcrição |
 | ClashEval | https://arxiv.org/abs/2404.10198 | sim |
 | OWASP LLM08 | https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/ | sim |
 | Sufficient Context | https://arxiv.org/abs/2411.06037 | busca |

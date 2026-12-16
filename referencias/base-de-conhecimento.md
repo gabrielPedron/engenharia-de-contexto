@@ -38,9 +38,10 @@ O agente só acha o que está escrito. Regra que existe só na cabeça de algué
 
 - **Estrutura primeiro:** pastas por assunto, mapa em cada pasta, nome que diz o conteúdo, e no topo de cada arquivo data, dono e situação (vale, substituído) (Anthropic, contexto).
 - **Contexto no pedaço:** cada pedaço precisa dizer de onde vem (documento, assunto, período). Pedaço sem isso é buscado e lido errado; no teste da Anthropic, uma ou duas frases de contexto antes de indexar cortaram cerca de um terço das buscas falhas (Anthropic, contextual retrieval).
-- **Corte pela estrutura** (seção, pergunta e resposta, passo), com cada pedaço inteligível sozinho. Não há tamanho de pedaço universal, e o corte "por sentido", mais caro, raramente ganha do corte simples (Chroma, corte; Vectara, corte). Comece pelo padrão da ferramenta e meça (§8).
+- **Corte pela estrutura** (seção, pergunta e resposta, passo), com cada pedaço inteligível sozinho. Não há tamanho de pedaço universal, e o corte "por sentido", mais caro, raramente ganha do corte simples (Chroma e Vectara, corte). Comece pelo padrão da ferramenta e meça (§8).
 - **Etiquetas em cada pedaço:** assunto, nível da pergunta (§5), data, situação, fonte com link, público. Elas viram filtro na busca.
 - **Dado estruturado não vai para busca por semelhança:** preço, tabela e cadastro pedem consulta exata (planilha, banco, ferramenta); pedaço que mistura linhas de tabela devolve o número errado.
+- **Cadastro que precisa ser achado pelo sentido** (catálogo para recomendar, casos parecidos): o texto indexado é uma descrição em linguagem comum montada a partir dos campos, escrita como alguém perguntaria; os campos duros (região, tipo, dono) vão como etiquetas de filtro, e o valor exato (preço, estoque) vem da fonte exata na hora de responder (Brito, RAG com Spring AI).
 - **Versão velha sai do alcance,** não fica ao lado da nova: trecho quase certo derruba o acerto (Chroma) e o modelo tende a seguir o trecho errado mesmo sabendo o certo (ClashEval).
 
 ## 4. Busque
@@ -48,7 +49,8 @@ O agente só acha o que está escrito. Regra que existe só na cabeça de algué
 - **Entenda a pergunta antes de buscar:** assunto, nível e quem pergunta. Ponha no mapa um **glossário de intenções**: as frases que a clientela usa e o arquivo que responde ("não sobra dinheiro", "estou no prejuízo" → arquivo de preço e margem). É a versão sem programa da reescrita da pergunta; monte com perguntas reais.
 - **Busca híbrida** (degrau 3): palavra exata (BM25) mais sentido (vetores). Nome próprio, código e sigla só a palavra exata acha (Anthropic, contextual retrieval).
 - **Reordenar e cortar:** traga muitos candidatos, reordene (reranking) e ponha na janela só os melhores, os mais relevantes primeiro (Anthropic, contextual retrieval; LitM). Quantos: comece com 10 a 20 e meça; mais trechos ajudam até um ponto e depois pioram (Databricks).
-- **Filtro antes do sentido:** pessoa, público, data e situação filtram antes da busca por semelhança; o identificador da pessoa vem do canal, nunca do texto da mensagem (OWASP LLM08).
+- **Filtro antes do sentido:** pessoa, público, data, situação e regra de negócio que dá para filtrar (mesma região, fora do que a pessoa já tem, só o que está no catálogo) filtram antes da busca por semelhança. Regra que vira filtro é trava; a mesma regra só no prompt é instrução (`andaime.md`). O identificador da pessoa vem do canal, nunca do texto da mensagem (OWASP LLM08).
+- **Quando quem pergunta é um evento** (pedido novo, cadastro novo), o programa monta a consulta em linguagem comum com os dados do evento ("passeios ligados a X em Y"), porque o índice compara com texto escrito assim; campo solto como consulta acha mal (Brito, RAG com Spring AI).
 - **Busca decidida pelo agente:** ele refaz a consulta quando volta fraco, com critério de parada escrito (Anthropic, multiagente).
 
 ## 5. Responda
@@ -69,6 +71,7 @@ O agente só acha o que está escrito. Regra que existe só na cabeça de algué
 Caderno de uma entidade que volta (pessoa, conta, produto, anúncio, projeto): o que já se sabe dela, o que foi combinado, o que ficou pendente. Sem ele, cada conversa sobre ela recomeça do zero. Base e estado são componentes diferentes: a base é da casa; o estado é da entidade. Projeto sem entidade que volta não tem esta parte (`estrutura-do-cerebro.md` §6).
 
 - **Quando criar:** para o que volta e cujo histórico muda a resposta; não para visitante anônimo nem item de passagem.
+- **Entidade sem histórico** (primeira vez): a resposta abre o leque e não inventa passado; é caso de teste obrigatório quando há caderno.
 - **Chave:** estável, vinda do sistema (código interno, id que o canal ou a plataforma entrega); nunca o nome dito na conversa.
 - **O que entra:** fatos estáveis da entidade, decisões combinadas com data, resumo datado de cada conversa, pendências. **Não entra:** senha, documento, dado sensível, conversa inteira.
 - **Memória comum buscada por semelhança vaza sem ataque:** num teste, a memória de outra pessoa voltou em 70% a 100% das buscas, e a resposta contaminada parecia tão útil quanto a limpa; só o filtro rígido pelo dono de cada entrada resolveu (MemLeak). Uma página por entidade, com o termo copiado literal, também acerta mais que tabela comum (Anthropic, memória 2026).
@@ -86,6 +89,7 @@ O agente melhora pelo que não soube. Cada correção do especialista vira mudan
 4. A pergunta vira caso de teste e entra no conjunto de ouro (§8); rode antes de dar por resolvido.
 - Regra externa que muda (preço, política de plataforma, lei): o arquivo traz "vale desde" e "conferir em"; uma rotina lista os vencidos para o dono. Comece pelo velho mais buscado.
 - Base versionada; índice (degrau 3) reconstruível do zero a partir dos arquivos.
+- Índice atualizado na mudança: cadastro novo ou alterado entra quando acontece (evento) ou numa reconstrução com data marcada. Escreva qual dos dois o projeto usa; sem nenhum, o índice envelhece sem ninguém ver.
 - Dado que já se coleta (conversas monitoradas, relatórios de rotina) só vira contexto com destino: a fila de lacunas ou um arquivo que o agente lê. Relatório que nenhuma pessoa e nenhum agente lê é custo sem efeito (`estrategias.md`: arquivo que ninguém relê).
 
 ## 8. Avalie
