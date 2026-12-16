@@ -47,7 +47,7 @@ Conferido no Claude Code 2.1.312, com a documentação oficial que cita versões
 | 6. Memória | `~/.claude/projects/<projeto>/memory/` (`MEMORY.md` índice + arquivos de tópico); memória de subagente em `agent-memory/<nome>/` | Índice: sempre. Tópicos: sob demanda | O Claude grava; o dono edita por `/memory` | 200 linhas ou 25 KB do índice; o excedente é descartado e o Claude Code pede reescrita (doc, memória) |
 | 7. Estado e plano | Lista de tarefas; plano do modo plano (arquivo); lembretes de sistema; pontos de `/rewind` | Conforme eventos; plano relido após compactação | Claude Code e Claude | Sem número publicado |
 
-`CLAUDE.md` e memória são contexto, não trava: o que tem de valer sempre vai para `permissions.deny` ou hook `PreToolUse` (doc, memória).
+`CLAUDE.md` e memória são contexto, não trava: o que tem de valer sempre vai para `permissions.deny` ou hook `PreToolUse` (doc, memória). O "só com OK" vai para `permissions.ask`, que pergunta até no modo sem confirmação (`bypassPermissions`) e vence um `allow` de outro arquivo (doc de permissões e de modos). Testado neste PC em 2026-12-16: a negação tira a ferramenta da sessão aberta na hora; conector do claude.ai tem nome com id no app (`mcp__<id>__`) e `mcp__claude_ai_<nome>__` no terminal, e a regra só pega o nome certo.
 
 ## 3. O que é configurável
 
