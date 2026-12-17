@@ -1,6 +1,6 @@
 ---
 name: engenharia-de-contexto
-description: "Projeta e revisa o que um agente de IA lê em cada conversa (SOUL, AGENTS, CLAUDE.md, memória, skills, ferramentas) para ele não esquecer, não se contradizer e não gastar à toa, com prova e casos de teste. Chame quando ele for criar ou mexer num agente do Hermes ou no próprio Claude Code ('vou criar um agente', 'monta o SOUL', 'revisa a casa do agente'), quando o agente errar por contexto ('o agente esquece', 'ignora a regra', 'o agente se perde', 'gasta token demais') ou quiser enxugar ('meu CLAUDE.md tá grande', 'skill demais carregando'). Também para o cérebro de qualquer projeto e o andaime do agente ('reorganiza o contexto do projeto', 'organiza as pastas e os índices', 'o agente não acha o que está escrito', 'monta a base de conhecimento', 'RAG', 'ele responde pela internet e não pelo nosso material', 'travas do agente'). App ou sistema novo é fluxo-projeto; este chat grande demais é passar-contexto; código bagunçado é revisar-arquitetura; escrever uma skill é skill-creator."
+description: "Contexto, travas e busca (RAG) de agentes de IA no Claude Code e no Hermes: o que o agente lê em toda conversa (SOUL, AGENTS, CLAUDE.md, memória, skills, ferramentas), o que ele faz sozinho e o que só com OK, e como ele acha o material. Chame antes de responder quando ele for criar ou mexer num agente ('vou criar um agente', 'monta o SOUL', 'revisa a casa do agente'), quando o agente errar ('o agente esquece', 'ignora a regra', 'se perde', 'gasta token demais', 'fez sem me perguntar'), ao decidir uma trava ('só com meu OK', 'nunca pode', 'que permissão eu ponho', 'modo sem confirmação') ou a busca no material ('o RAG responde mal', 'traz o trecho errado', 'como testo a busca', 'corte dos pedaços', 'monta a base de conhecimento', 'responde pela internet e não pelo nosso material'), e para enxugar ou organizar ('meu CLAUDE.md tá grande', 'skill demais carregando', 'reorganiza o contexto do projeto', 'o agente não acha o que está escrito'). Conceito pontual ('o que é RAG?') se responde direto. App ou sistema novo é fluxo-projeto; este chat grande demais é passar-contexto; código bagunçado é revisar-arquitetura; escrever uma skill é skill-creator."
 ---
 
 # Engenharia de contexto
@@ -10,7 +10,7 @@ Mais contexto não é melhor contexto: cada item a mais disputa atenção e pode
 Esta skill decide o que entra, quando entra e onde fica, e prova com medida e com teste.
 Vale para projeto de qualquer tipo: a estrutura do cérebro (áreas, mapa de rota, procedimentos, estado por entidade), a base que o agente consulta e o andaime em volta do modelo (laço, travas, autonomia).
 
-`<pasta-da-skill>` é a pasta deste arquivo; `referencias/`, `modelos/` e `scripts/` ficam dentro dela.
+`<pasta-da-skill>` é a pasta deste arquivo; `referencias/`, `modelos/` e `scripts/` ficam dentro dela. No Hermes ela é `${HERMES_SKILL_DIR}`, e cada referência se abre com `skill_view("engenharia-de-contexto", file_path="referencias/<arquivo>")`; a skill é só leitura ali, e quem a muda é o Claude Code.
 Depois de uma compactação, só o começo deste arquivo volta: releia-o inteiro antes de seguir.
 
 ## Travas (valem em todos os ramos)
@@ -37,7 +37,7 @@ Depois de uma compactação, só o começo deste arquivo volta: releia-o inteiro
    ```
    No Hermes, meça o perfil, não a casa: a configuração diz qual casa entra. O JSON guarda a lista de diretivas com `arquivo:linha`.
    Os números são estimativa (o real: B1).
-   Aviso do guardião (`scripts/guardiao.py`, hook que confere cada edição; falha aberto de propósito, porque é aviso, não trava) já diz o item e o arquivo: audite só esse item, sem refazer o B inteiro.
+   Aviso do guardião (`scripts/guardiao.py`, hook que confere cada edição; falha aberto de propósito, porque é aviso, não trava; só existe no Claude Code) já diz o item e o arquivo: audite só esse item, sem refazer o B inteiro.
    Agente novo: a medição fica para o A6. Agente em código: leia o código que monta a chamada, sem executá-lo.
 4. **Escolha o ramo:** criar ou refazer do zero é A; agente que existe e erra, pesa ou pede revisão é B; corrigir é C, sempre a partir de um B; reorganizar ou enxugar é B seguido do C, sem parar; testar ou comparar antes e depois é D.
 
