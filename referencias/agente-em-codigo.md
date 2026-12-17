@@ -47,7 +47,7 @@ Com prompt próprio no SDK, os lembretes de sistema (arquivos de regras, estilo,
 | compactação no servidor | conversa contínua longa; padrão 150.000 tokens, mínimo 50.000 | tarefa com arquivos de estado (recomeçar pode ser melhor) | o resumo usa o mesmo modelo; instrução própria substitui a padrão por inteiro; falha se o modelo tentar chamar ferramenta ao resumir (API: compactação) |
 | ferramenta de memória | memória entre conversas, em pasta que o código controla | dado sensível, caminho sem validação | validar caminhos, limitar tamanho, expirar o que não é lido; a API acrescenta ao prompt o protocolo "olhe a memória primeiro" (API: memória) |
 | contagem de tokens | medir antes de enviar; gratuita, é estimativa | ferramentas de servidor e conector MCP (não aceita) | contar no modelo que vai rodar: o tokenizador dos modelos 4.7 em diante gera cerca de 30% mais tokens (API: contagem) |
-| subagentes | janela limpa; volta só o resumo | tarefa sequencial, simples ou que pede o mesmo contexto | cerca de 4 vezes os tokens de uma conversa comum num agente e 15 vezes num sistema com vários (Anthropic: pesquisa multiagente; média, avaliação interna) |
+| subagentes | janela limpa; volta só o resumo | tarefa sequencial, simples ou que pede o mesmo contexto | cerca de 4 vezes os tokens de uma conversa comum num agente e 15 vezes num sistema com vários (Anthropic, multiagente; média, avaliação interna) |
 | código no lugar de chamadas | filtrar dado grande e encadear 3 ou mais chamadas sem passar pelo modelo | 1 ou 2 chamadas pequenas e sequenciais (custo subiu cerca de 8% em teste) | ferramentas do conector MCP da API não podem ser chamadas por código; resultado de ferramenta pode trazer comando (API: chamada por código) |
 
 ## 6. Checagens do agente em código
@@ -62,7 +62,7 @@ Com prompt próprio no SDK, os lembretes de sistema (arquivos de regras, estilo,
 | Saber o saldo da janela | código supõe que o modelo vê o orçamento restante | só Sonnet 4.5 e Haiku 4.5 o recebem; nos demais use `task_budget` (beta) ou controle no código |
 | Entrada total de uma chamada | conta só `input_tokens` | entrada = `input_tokens` + `cache_read_input_tokens` + `cache_creation_input_tokens`; com compactação, somar `usage.iterations` |
 | Taxa de acerto do cache | ninguém mede; escrita alta a cada turno | leitura ÷ total de entrada por sessão; cruzar a queda com troca de modelo, de esforço, de ferramentas ou pausa maior que a validade (5 min ou 1 h) |
-| Estado da tarefa | plano e progresso só na conversa | arquivo de progresso; lista verificável em JSON com um único campo editável (o modelo altera JSON indevidamente menos que Markdown); git como ponto de retorno (Anthropic: tarefas longas) |
+| Estado da tarefa | plano e progresso só na conversa | arquivo de progresso; lista verificável em JSON com um único campo editável (o modelo altera JSON indevidamente menos que Markdown); git como ponto de retorno (Anthropic, andaimes longos) |
 | Pedido ao subagente | uma frase; devolve material bruto | objetivo, formato de saída, ferramentas e fontes, limites; devolução de 1.000 a 2.000 tokens ou arquivo com caminho; um só agente escreve |
 | Trifeta | o mesmo processo lê dado privado, lê conteúdo de fora e envia ou altera algo | no máximo 2 das 3 por sessão; aprovação humana antes de ação com consequência; filtro e frase no prompt sozinhos não bastam (Willison) |
 | Dado sensível no contexto | senha, token ou dado de cliente na chamada ou no log | filtrar antes de montar; o script leva o dado de um sistema a outro sem imprimir |

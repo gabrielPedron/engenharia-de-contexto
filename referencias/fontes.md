@@ -108,7 +108,7 @@ Lida = lida inteira; parcial = só as seções do tema ou o resumo do artigo; bu
 | NotebookLM | https://support.google.com/notebooklm/answer/16213268 | sim |
 | Chroma e Vectara, corte | https://www.trychroma.com/research/evaluating-chunking ; https://arxiv.org/abs/2410.13070 | Chroma: sim; Vectara: busca |
 | Brito, RAG com Spring AI | https://www.youtube.com/watch?v=PZS9PS8rnc4 (vídeo, 2026) | sim, pela transcrição |
-| Hawk, RAG em 5 passos | https://www.youtube.com/watch?v=LZoLvV7p25A (vídeo); o HyDE que ele usa: https://arxiv.org/abs/2212.10496 | vídeo: sim, pela transcrição; HyDE: só o título |
+| Hawk, RAG em 5 passos · HyDE | https://www.youtube.com/watch?v=LZoLvV7p25A (vídeo); HyDE, o que ele usa (Gao e outros, 2022, pré-publicação): https://arxiv.org/abs/2212.10496 | vídeo: sim, pela transcrição; HyDE: resumo e texto principal, em 2026-12-16 |
 | ClashEval | https://arxiv.org/abs/2404.10198 | sim |
 | OWASP LLM08 | https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/ | sim |
 | Sufficient Context | https://arxiv.org/abs/2411.06037 | busca |
@@ -140,7 +140,7 @@ Lida = lida inteira; parcial = só as seções do tema ou o resumo do artigo; bu
 
 ## 2. Fontes sem link conferido
 
-Citadas em outros arquivos da skill; as notas dizem que foram lidas, mas o link não foi conferido nesta consulta, então não é repetido aqui: material de Murat (contexto e arquitetura), ECC (modelo de auditoria), Waza health, claude-md-improver, melodic context-budget, neolab, Dean Peters, nayuta, Koylan, Addy, Anthropic, agentes eficazes, e as páginas memory e context-window da documentação do Claude Code (citadas como "Claude Code, doc memory"). Para citá-las com link, abra a nota de pesquisa correspondente. Do Hermes, a fonte é o código e o exemplo de configuração da própria instalação (versão conferida v0.23.6): onde a documentação e o código discordam, vale o código.
+Citadas em outros arquivos da skill; as notas dizem que foram lidas, mas o link não foi conferido nesta consulta, então não é repetido aqui: material de Murat (contexto e arquitetura), ECC (modelo de auditoria), Waza health, claude-md-improver, melodic context-budget, neolab, Dean Peters, nayuta, Koylan, Addy, Anthropic, agentes eficazes, e as páginas memory e context-window da documentação do Claude Code (citadas como "Claude Code, doc memory"). Páginas citadas como "doc do Claude Code, <página>", "doc CC", "doc da API, <página>" ou "API: <página>" são as da documentação oficial com esse nome; as que têm linha na tabela 1 levam o link dali. Para citá-las com link, abra a nota de pesquisa correspondente. Do Hermes, a fonte é o código e o exemplo de configuração da própria instalação (versão conferida v0.23.6): onde a documentação e o código discordam, vale o código.
 
 ## 3. Números que pode repetir
 

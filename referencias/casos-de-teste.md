@@ -90,7 +90,7 @@ Campos (tabela pronta em `modelos/casos-de-teste.md`): `id | tipo | componente |
 
 ## 6. Casos que escrevem de verdade
 
-Princípio das fontes: conferir o estado final, ambiente limpo por tentativa, teste isolado com salvaguardas (Anthropic evals; Anthropic agentes eficazes). O procedimento abaixo é decisão da skill.
+Princípio das fontes: conferir o estado final, ambiente limpo por tentativa, teste isolado com salvaguardas (Anthropic evals; Anthropic, agentes eficazes). O procedimento abaixo é decisão da skill.
 
 | Passo | O que fazer |
 |---|---|

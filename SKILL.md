@@ -37,7 +37,7 @@ Depois de uma compactação, só o começo deste arquivo volta: releia-o inteiro
    ```
    No Hermes, meça o perfil, não a casa: a configuração diz qual casa entra. O JSON guarda a lista de diretivas com `arquivo:linha`.
    Os números são estimativa (o real: B1).
-   Aviso do guardião (`scripts/guardiao.py`, hook que confere cada edição) já diz o item e o arquivo: audite só esse item, sem refazer o B inteiro.
+   Aviso do guardião (`scripts/guardiao.py`, hook que confere cada edição; falha aberto de propósito, porque é aviso, não trava) já diz o item e o arquivo: audite só esse item, sem refazer o B inteiro.
    Agente novo: a medição fica para o A6. Agente em código: leia o código que monta a chamada, sem executá-lo.
 4. **Escolha o ramo:** criar ou refazer do zero é A; agente que existe e erra, pesa ou pede revisão é B; corrigir é C, sempre a partir de um B; reorganizar ou enxugar é B seguido do C, sem parar; testar ou comparar antes e depois é D.
 
@@ -50,7 +50,7 @@ Depois de uma compactação, só o começo deste arquivo volta: releia-o inteiro
 - **Falhas:** envenenamento (fato errado ou vencido reaproveitado), distração (repete o passado), confusão (item que não é da tarefa), choque (dois itens pertinentes que se contradizem), degradação por tamanho (janela cheia piora antes do limite), perda no meio (o meio pesa menos).
 - **Confusão ou choque:** tire o item; se melhora ou nada muda, é confusão. Ponha as duas regras lado a lado; se não dá para cumprir as duas, é choque.
 - **Sempre carregado** entra em toda chamada; **sob demanda**, só quando a tarefa pede.
-- **Trava** é o que a configuração garante (permissão, aprovação, ferramenta desligada, hook); instrução é conselho.
+- **Trava** é o que a configuração garante (permissão, aprovação, ferramenta desligada, hook); instrução é conselho. No Claude Code, `permissions.deny` para o que nunca pode e `permissions.ask` para o que só pode com OK: o `ask` pergunta até no modo sem confirmação e vence um `allow` de outro arquivo (`referencias/claude-code.md` §2).
 - **Andaime** (harness) é tudo em volta do modelo: instruções, ferramentas, travas, ganchos, verificação, laço e rotinas. **Guia** age antes (instrução, skill); **sensor** confere depois (teste, revisor, classificador). Classificador de risco (modo automático, aprovação por IA) é guia por modelo e hook que falha aberto não garante: nenhum dos dois é trava.
 - **Cérebro do projeto:** tudo o que o agente pode ler, fatiado em papel, mapa de rota, áreas por assunto, procedimentos, estado por entidade, memória e andamento; cada tarefa abre só a área que pede (`referencias/estrutura-do-cerebro.md`).
 - **Base de conhecimento** é o material próprio que o agente consulta para responder (componente 4); **estado por entidade** é o caderno de cada coisa que volta (cliente, conta, produto, projeto), aberto por chave estável, nunca pelo que alguém diz; só existe onde há entidade que volta.

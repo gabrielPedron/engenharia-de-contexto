@@ -126,7 +126,7 @@ Mudança no `CLAUDE.md` só vale depois de `/clear`, `/compact` ou chat novo (do
 
 | Momento | Por quê | Como fica garantido |
 |---|---|---|
-| Plano, antes de qualquer arquivo | Um erro de plano vira muitos erros de implementação (ACE-FCA) | As linhas 1 a 3 da ficha são dele; o resto é proposta com porquê, conferida pelos casos do A3; o sim só no que é amarelo (§8) |
+| Plano, antes de qualquer arquivo | Um erro de plano vira muitos erros de implementação (HumanLayer, método em fases) | As linhas 1 a 3 da ficha são dele; o resto é proposta com porquê, conferida pelos casos do A3; o sim só no que é amarelo (§8) |
 | Antes de ação com efeito (enviar, gravar fora da casa, apagar, pagar, agendar) | Pausar entre escolher a ferramenta e executar é o pedido número um a quem monta agentes (12-factor) | Aprovação na configuração ou ferramenta desligada; no servidor não confiável, "aprove uma vez só", porque "sempre" desliga a pergunta (`hermes.md` §4) |
 | Gravação de memória e skill pelo agente | Fato errado vira permanente | `write_approval` (Hermes) ou memória revisada pelo dono |
 | Sessão com a combinação perigosa | Sem defesa confiável em texto (Willison) | Aprovação antes da ação, ou separar agentes |

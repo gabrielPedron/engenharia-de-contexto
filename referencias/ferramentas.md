@@ -159,7 +159,7 @@ O MCP não é substituído: o agente escreve código que chama as ferramentas MC
 | Hermes | Resultado MCP grande | O Hermes já desvia para arquivo acima de 50 mil caracteres, com prévia e caminho (exemplo de configuração do Hermes v0.23.6); confira o valor no perfil |
 | Saída de teste e script | Centenas de linhas de "passou" | Uma linha no sucesso, saída completa só na falha, um erro por vez; quem corta é o script (HumanLayer) |
 | Mensagem de erro | Traceback ou código opaco; o agente repete a mesma chamada errada | Erro curto: o que falhou, valor recebido, formato esperado, exemplo válido, se vale tentar de novo (Anthropic, escrever ferramentas; Koylan, tool-design) |
-| Erro repetido | A mesma ferramenta falha 3 ou mais vezes seguidas | Parar e escalar para ele, ou mudar a abordagem. Cerca de 3 é ponto de partida, sem experimento citado (12-factor agents) |
+| Erro repetido | A mesma ferramenta falha 3 ou mais vezes seguidas | Parar e escalar para ele, ou mudar a abordagem. Cerca de 3 é ponto de partida, sem experimento citado (12-factor) |
 | Imagens e capturas de tela | Capturas acumuladas no histórico | Manter só as últimas; tokens visuais custam caro e muitas imagens quebram o cache (vídeo-curso; doc do Claude Code, cache) |
 | Resultados antigos | Conversa longa cheia de resultados já usados | Detalhe em `estrategias.md` (comprimir depois de agir) |
 
