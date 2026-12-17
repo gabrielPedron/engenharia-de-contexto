@@ -60,6 +60,9 @@ Lida = lida inteira; parcial = só as seções do tema ou o resumo do artigo; bu
 | Claude Code, monitoramento | https://code.claude.com/docs/en/monitoring-usage | parcial |
 | Claude, modo automático padrão | https://claude.com/blog/auto-mode-default-in-claude-code | sim |
 | Claude, RAG em Projects | https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects | sim |
+| skill-creator (Anthropic) | https://github.com/anthropics/skills/tree/main/skills/skill-creator | sim, a cópia instalada |
+| superpowers | https://github.com/obra/superpowers | sim, a cópia instalada |
+| writing-for-agents | https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents | sim, a cópia instalada |
 
 ### Quadro das 4 estratégias, as 4 falhas e os estudos de base
 

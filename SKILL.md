@@ -1,6 +1,6 @@
 ---
 name: engenharia-de-contexto
-description: "Contexto, travas e busca (RAG) de agentes de IA no Claude Code e no Hermes: o que o agente lê em toda conversa (SOUL, AGENTS, CLAUDE.md, memória, skills, ferramentas), o que ele faz sozinho e o que só com OK, e como ele acha o material. Chame antes de responder quando ele for criar ou mexer num agente ('vou criar um agente', 'monta o SOUL', 'revisa a casa do agente'), quando o agente errar ('o agente esquece', 'ignora a regra', 'se perde', 'gasta token demais', 'fez sem me perguntar'), ao decidir uma trava ('só com meu OK', 'nunca pode', 'que permissão eu ponho', 'modo sem confirmação') ou a busca no material ('o RAG responde mal', 'traz o trecho errado', 'como testo a busca', 'corte dos pedaços', 'monta a base de conhecimento', 'responde pela internet e não pelo nosso material'), e para enxugar ou organizar ('meu CLAUDE.md tá grande', 'skill demais carregando', 'reorganiza o contexto do projeto', 'o agente não acha o que está escrito'). Conceito pontual ('o que é RAG?') se responde direto. App ou sistema novo é fluxo-projeto; este chat grande demais é passar-contexto; código bagunçado é revisar-arquitetura; escrever uma skill é skill-creator."
+description: "Contexto, travas e busca (RAG) de agentes de IA no Claude Code e no Hermes: o que o agente lê em toda conversa (SOUL, AGENTS, CLAUDE.md, memória, skills, ferramentas), o que ele faz sozinho e o que só com OK, e como ele acha o material. Chame antes de responder quando ele for criar ou mexer num agente ('vou criar um agente', 'monta o SOUL', 'revisa a casa do agente'), quando o agente errar ('o agente esquece', 'ignora a regra', 'se perde', 'gasta token demais', 'fez sem me perguntar'), ao decidir uma trava ('só com meu OK', 'nunca pode', 'que permissão eu ponho', 'modo sem confirmação') ou a busca no material ('o RAG responde mal', 'traz o trecho errado', 'como testo a busca', 'corte dos pedaços', 'monta a base de conhecimento', 'responde pela internet e não pelo nosso material'), e para enxugar ou organizar ('meu CLAUDE.md tá grande', 'skill demais carregando', 'reorganiza o contexto do projeto', 'o agente não acha o que está escrito'). Conceito pontual ('o que é RAG?') se responde direto. Não é desta skill: criar app ou sistema novo, arrumar código bagunçado, escrever uma skill do zero nem decidir se continua, limpa ou abre outro chat."
 ---
 
 # Engenharia de contexto
@@ -144,7 +144,7 @@ Abra só a que o passo pede.
 | `referencias/instrucoes.md` | Antes de escrever instruções fixas (A5) e ao podar as que existem. |
 | `referencias/ferramentas.md` | Ao montar ferramentas e skills, ou quando o agente escolhe a errada. |
 | `referencias/ordem-e-cache.md` | Ao decidir a ordem do que o agente lê, ou diante de custo e lentidão. |
-| `referencias/metodo-em-fases.md` | O trabalho não cabe numa janela só. Continuar, limpar ou abrir outro chat é `passar-contexto`. |
+| `referencias/metodo-em-fases.md` | O trabalho não cabe numa janela só. |
 | `referencias/casos-de-teste.md` | A3, ramo D e antes de aceitar uma correção. |
 | `referencias/seguranca.md` | Ao decidir travas e antes de rodar comando no alvo. |
 | `referencias/estrutura-do-cerebro.md` | A1, A2, B3 e C: forma-alvo do contexto de um projeto e receita de reorganização. |

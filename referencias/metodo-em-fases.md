@@ -1,7 +1,7 @@
 # Método em fases: pesquisa, plano, implementação
 
 Para trabalho grande demais para uma janela só (agente novo, auditoria longa, correção em vários arquivos): quebrar em fases, cada uma numa janela limpa, ligadas por um documento curto.
-Leia quando for planejar ou conduzir uma tarefa longa, montar o arquivo de progresso ou a nota de passagem, ou escolher quando trocar de janela. Decidir "continuo, limpo ou abro outro chat?" numa conversa que já existe é da skill `passar-contexto`; aqui está o método que evita chegar nesse ponto.
+Leia quando for planejar ou conduzir uma tarefa longa, montar o arquivo de progresso ou a nota de passagem, ou escolher quando trocar de janela. Decidir "continuo, limpo ou abro outro chat?" numa conversa que já existe não é deste arquivo; aqui está o método que evita chegar nesse ponto.
 
 **Índice**
 1. Quando usar e quando não
@@ -23,7 +23,7 @@ Leia quando for planejar ou conduzir uma tarefa longa, montar o arquivo de progr
 | Tarefa pede muita leitura antes de agir (conhecer uma casa, uma pasta, um conjunto de arquivos) | Fases: a leitura bruta não pode ir para a janela de quem escreve | contaminação entre fases (vídeo; HumanLayer, método em fases) |
 | Tarefa passa de umas dezenas de passos | Fases ou divisão; ponto de partida: 3 a 10 passos por janela, no máximo uns 20; meça no seu agente | 12-factor, fator 10 (heurística do autor) |
 | Trabalho de vários dias ou várias sessões | Fases mais arquivo de progresso e nota de passagem | Anthropic, andaimes longos |
-| Tarefa pequena, mas já num chat cheio | Não é este arquivo: é `passar-contexto` | fronteira da skill |
+| Tarefa pequena, mas já num chat cheio | Não é este arquivo: decida se continua, limpa ou abre outro chat | fronteira da skill |
 
 Fases custam janelas novas e documentos a ler. Só valem quando o ganho aparece num antes e depois (Anthropic, agentes eficazes). A fonte do método avisa que ele exige pessoa engajada e alguém que conheça o terreno, e relata um caso que falhou por pesquisa rasa (HumanLayer, método em fases).
 
