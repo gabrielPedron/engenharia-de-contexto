@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guardião de contexto: hook do Claude Code, sem modelo, que avisa a própria sessão quando piora o que entra em
-toda conversa (decisão de 2026-12-14). Mora em ~/.claude/settings.json: vale para todo projeto deste PC, cada aviso
-na sessão do dono do projeto.
+toda conversa. Instalado em ~/.claude/settings.json, vale para todo projeto da máquina, cada aviso na sessão do dono
+do projeto.
 
   pos      PostToolUse de Edit/Write. Arquivo de contexto (CLAUDE.md, AGENTS.md, SOUL.md, SKILL.md, memória, settings,
            .mcp.json, .claude/rules|agents|commands, config.yaml de perfil do Hermes): mede com o inventario.py e avisa
@@ -9,19 +9,20 @@ na sessão do dono do projeto.
   inicio   SessionStart (startup): mede o projeto e avisa só se piorou fora do Claude Code desde a última medição.
   --autoteste
 
-Piorar = regras do vigia de contexto (comparar, abaixo). A primeira medição só guarda a base, mas avisa uma vez se o
+Piorar = as regras de comparar (abaixo). A primeira medição só guarda a base, mas avisa uma vez se o
 projeto já começa acima do alvo. O que é de ~/.claude tem base própria, para o mesmo aviso não se repetir em cada
 projeto. Sessão sem ninguém olhando (claude -p, rotina) fica calada e não grava: o próximo início com gente pega.
-Nunca trava a edição: falha sai 0 e vai para ~/.claude/state/guardiao-contexto-erros.json (o vigia semanal lê).
-Estado em ~/.claude/state/guardiao-contexto.json. Só biblioteca padrão. O vigia_contexto.py do Segundo-Cerebro
-importa resumir e comparar daqui.
+Nunca trava a edição: falha sai 0 e vai para ~/.claude/state/guardiao-contexto-erros.json (um vigia periódico pode ler).
+Estado em ~/.claude/state/guardiao-contexto.json. Só biblioteca padrão. resumir e comparar servem também a um vigia
+periódico de fora, que mede com o inventario.py o que o hook não vê (o que o próprio agente grava).
 """
 import json, os, sys  # o resto é importado só quando há o que medir: o caminho calado roda em todo Edit/Write
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 USUARIO = Path.home() / ".claude"
-HERMES = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "hermes" / "profiles"
+HERMES = (Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "hermes" if sys.platform == "win32"
+          else Path.home() / ".hermes") / "profiles"  # onde o Hermes põe a casa (hermes_constants.py)
 ESTADO_DIR = Path(os.environ.get("GUARDIAO_ESTADO") or USUARIO / "state")  # a variável só serve ao autoteste
 PRAZO = 8  # segundos de medição; o hook tem 15 no settings.json
 TOTAL, ITEM, ITEM_MIN, MEMORIA = 0.10, 0.20, 200, 80
@@ -30,7 +31,7 @@ NOMES = {"claude.md", "claude.local.md", "agents.md", "soul.md", "skill.md", "me
          ".mcp.json"}
 MAX_LINHAS = 6
 
-# ---------------------------------------------------------------- comparação (a mesma do vigia semanal)
+# ---------------------------------------------------------------- comparação (serve também a um vigia periódico)
 
 def resumir(d):
     """Só o que a comparação usa: tokens de cada peça sempre carregada, pistas graves, choques e memória."""
@@ -327,7 +328,7 @@ def gravar(arq, chaves):
 
 
 def anotar_erro(e, evento, pasta=None):
-    """Sem caminho nem texto do erro: só tipo e linha (o estado pode ser lido pelo vigia do cérebro)."""
+    """Sem caminho nem texto do erro: só tipo e linha (o estado pode ser lido por outro programa)."""
     try:
         import datetime as dt, traceback
         arq = Path(pasta or ESTADO_DIR) / "guardiao-contexto-erros.json"
@@ -387,7 +388,7 @@ def autoteste():
 
     def snap(itens, pistas=(), choques=(), memoria=None):
         return {"itens": dict(itens), "pistas": sorted(pistas), "choques": sorted(choques), "memoria": memoria or {}}
-    # 1. comparar: os casos que eram do vigia
+    # 1. comparar
     a = snap({"Instruções fixas: CLAUDE.md": 3000, "Skills (usuário)": 10000}, ["campo sem preencher|AGENTS.md|{X}"],
              ["gravar|CLAUDE.md|~/.claude/CLAUDE.md"], {"Memória: MEMORY.md": 59})
     linhas, reg = comparar("A", a, None, "2026-12-14")

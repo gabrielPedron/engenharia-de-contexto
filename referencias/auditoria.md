@@ -49,7 +49,7 @@ O choque entre dois arquivos de instrução costuma ser o achado mais grave e fi
 | formato da resposta | `AGENTS.md:30`: até 5 linhas · memória linha 12: até 5 linhas · prompt do canal: curto | repete (3 cópias) |
 | onde gravar o registro do dia | `AGENTS.md:41`: `registros/` · skill `registro` linha 9: `notas/` | diverge |
 
-**Passo 5 — Classifique cada linha** pelo teste do par: escreva a regra A e a regra B lado a lado e pergunte se dá para cumprir as duas no mesmo caso (Murat; definição operacional da oficina).
+**Passo 5 — Classifique cada linha** pelo teste do par: escreva a regra A e a regra B lado a lado e pergunte se dá para cumprir as duas no mesmo caso (Murat; definição operacional desta skill).
 - **Bate:** mesma ordem, ou escopos que não se tocam. Não vira achado.
 - **Diverge:** não dá para cumprir as duas. É choque. Versão velha contra versão nova de uma regra também é choque; se a velha estava errada desde o início, é envenenamento.
 - **Repete:** mesma ordem em dois ou mais lugares. É duplicação (médio): hoje bate, diverge na próxima edição feita de um lado só.

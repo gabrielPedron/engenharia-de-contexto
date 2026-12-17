@@ -1,7 +1,7 @@
 # Fontes, números confiáveis e onde as fontes discordam
 
 Para saber de onde vem cada afirmação das outras referências, quais números pode repetir e quais não, e qual regra a skill adota quando duas fontes se contradizem. Leia antes de gravar um número num relatório ou numa instrução, ou quando alguém questionar uma regra ("quem disse isso?").
-Os links completos ficam só aqui; os outros arquivos citam o nome curto da primeira coluna. Só entram fontes que as notas de pesquisa dizem ter lido. Tudo aqui foi conferido em 2026-12-11 (base de conhecimento, andaime e memória, em 2026-12-14); preço e recurso de plataforma mudam rápido: reconfira antes de gravar.
+Os links completos ficam só aqui; os outros arquivos citam o nome curto da primeira coluna. Só entram fontes lidas de fato; a coluna "Lida" diz o quê. Tudo aqui foi conferido em 2026-12-11 (base de conhecimento, andaime e memória, em 2026-12-14); preço e recurso de plataforma mudam rápido: reconfira antes de gravar.
 
 **Índice:** 1 Fontes primárias com link · 2 Fontes sem link conferido · 3 Números que pode repetir · 4 Números que não deve repetir · 5 Onde as fontes discordam e a regra adotada · 6 Como citar um número
 

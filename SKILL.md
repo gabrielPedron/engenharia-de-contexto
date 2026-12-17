@@ -10,7 +10,7 @@ Mais contexto não é melhor contexto: cada item a mais disputa atenção e pode
 Esta skill decide o que entra, quando entra e onde fica, e prova com medida e com teste.
 Vale para projeto de qualquer tipo: a estrutura do cérebro (áreas, mapa de rota, procedimentos, estado por entidade), a base que o agente consulta e o andaime em volta do modelo (laço, travas, autonomia).
 
-`<pasta-da-skill>` é a pasta deste arquivo; `referencias/`, `modelos/` e `scripts/` ficam dentro dela. No Hermes ela é `${HERMES_SKILL_DIR}`, e cada referência se abre com `skill_view("engenharia-de-contexto", file_path="referencias/<arquivo>")`; a skill é só leitura ali, e quem a muda é o Claude Code.
+`<pasta-da-skill>` é a pasta deste arquivo; `referencias/`, `modelos/` e `scripts/` ficam dentro dela. No Hermes ela é `${HERMES_SKILL_DIR}`, e cada referência se abre com `skill_view("engenharia-de-contexto", file_path="referencias/<arquivo>")`; quando ela chega por `skills.external_dirs`, vinda de outra ferramenta, não a edite de dentro do Hermes (`referencias/hermes.md` §3).
 Depois de uma compactação, só o começo deste arquivo volta: releia-o inteiro antes de seguir.
 
 ## Travas (valem em todos os ramos)
